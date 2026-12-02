@@ -232,7 +232,7 @@ function leafletMap(el, opts = {}){
 
 /* OpenFreeMap (gratuito, sem chave) com MapLibre GL */
 function freeMap(el){
-  const m = new maplibregl.Map({container:el, style:'https://tiles.openfreemap.org/styles/liberty', center:[CENTER[1], CENTER[0]], zoom:13.5, attributionControl:{compact:true}, pitchWithRotate:false, dragRotate:false});
+  const m = new maplibregl.Map({container:el, style:'https://tiles.openfreemap.org/styles/positron', center:[CENTER[1], CENTER[0]], zoom:13.5, attributionControl:{compact:true}, pitchWithRotate:false, dragRotate:false});
   m.touchZoomRotate.disableRotation();
   const marks = new Map(); let me = null;
   return {
@@ -415,7 +415,9 @@ $('#waTab').href = waLink(); $('#telTxt').textContent = CFG.telefone || '';
 
 /* ---------- página inicial ---------- */
 function renderHome(){
-  const D = IM.filter(x => x.dest);
+  const D = IM.filter(x => x.dest).sort((a, b) => (a.op === b.op ? b.p - a.p : a.op === 'venda' ? -1 : 1));
+  const H = D.find(x => x.op === 'venda' && x.tipo === 'Apartamento') || D[0];
+  if (H) $('#heroImg').innerHTML = photo(H, 1);
   $('#destCount').textContent = plural(D.length, 'imóvel', 'imóveis');
   $('#destaques').innerHTML = D.map(x => { const al = x.op === 'aluguel'; return `<article class="feat" data-id="${x.id}">
     ${slider(x)}<button class="fav onimg" type="button" data-fav="${x.id}" aria-pressed="${favs.has(x.id)}" aria-label="Favoritar">${heart(favs.has(x.id))}</button><span class="badge-op ${al ? 'al' : 've'}">${al ? 'Aluguel' : 'Venda'}</span>

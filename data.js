@@ -17,7 +17,7 @@ window.MV_BAIRROS = {
 // dest:1 = aparece nos Destaques da página inicial
 window.MV_IMOVEIS = [
   // ---------- ALUGUEL ----------
-  {op:'aluguel', tipo:'Kitnet', dest:1, t:'Kitnet mobiliada perto da Doca', b:'Umarizal', p:1100, c:0, i:0, a:24, q:1, ba:1, v:0, pet:0, mob:1, d:'Kitnet mobiliada com ar-condicionado, cama de casal, frigobar e cooktop. Água e internet inclusas no aluguel. A poucos minutos a pé da Doca de Souza Franco.'},
+  {op:'aluguel', tipo:'Kitnet', t:'Kitnet mobiliada perto da Doca', b:'Umarizal', p:1100, c:0, i:0, a:24, q:1, ba:1, v:0, pet:0, mob:1, d:'Kitnet mobiliada com ar-condicionado, cama de casal, frigobar e cooktop. Água e internet inclusas no aluguel. A poucos minutos a pé da Doca de Souza Franco.'},
   {op:'aluguel', tipo:'Kitnet', t:'Kitnet ao lado da universidade', b:'Guamá', p:750, c:0, i:0, a:20, q:1, ba:1, v:0, pet:1, mob:0, d:'Ideal para estudantes. Kitnet térrea com banheiro privativo, pia e espaço para fogão. Portão eletrônico e câmeras.'},
   {op:'aluguel', tipo:'Kitnet', t:'Kitnet com área de serviço', b:'Marco', p:850, c:0, i:0, a:26, q:1, ba:1, v:0, pet:1, mob:0, d:'Kitnet com área de serviço coberta e caixa d’água própria. Rua tranquila, perto de supermercado e linhas de ônibus.'},
   {op:'aluguel', tipo:'Kitnet', t:'Kitnet na Cidade Velha', b:'Cidade Velha', p:900, c:0, i:0, a:22, q:1, ba:1, v:0, pet:0, mob:1, d:'Kitnet mobiliada em casarão adaptado, perto do Ver-o-Peso e da Estação das Docas. Energia individual.'},
@@ -34,7 +34,7 @@ window.MV_IMOVEIS = [
   // ---------- VENDA ----------
   {op:'venda', tipo:'Apartamento', dest:1, t:'Apartamento alto padrão, 3 suítes', b:'Umarizal', p:1150000, c:1400, i:380, a:135, q:3, ba:4, v:2, pet:1, mob:0, d:'Andar alto, varanda gourmet, 3 suítes e 2 vagas. Condomínio clube com piscina, academia e quadra.'},
   {op:'venda', tipo:'Apartamento', t:'Apartamento 2 quartos com lazer', b:'Marco', p:420000, c:550, i:120, a:64, q:2, ba:2, v:1, pet:1, mob:0, d:'Apartamento com suíte, varanda e lazer completo. Aceita financiamento e FGTS.'},
-  {op:'venda', tipo:'Apartamento', t:'Apartamento reformado perto da Praça', b:'Nazaré', p:680000, c:900, i:200, a:95, q:3, ba:2, v:2, pet:1, mob:0, d:'Totalmente reformado, com 3 quartos e cozinha integrada. Perto da Basílica de Nazaré e da Praça da República.'},
+  {op:'venda', tipo:'Apartamento', dest:1, t:'Apartamento reformado perto da Praça', b:'Nazaré', p:680000, c:900, i:200, a:95, q:3, ba:2, v:2, pet:1, mob:0, d:'Totalmente reformado, com 3 quartos e cozinha integrada. Perto da Basílica de Nazaré e da Praça da República.'},
   {op:'venda', tipo:'Apartamento', t:'Studio novo com rooftop', b:'Batista Campos', p:365000, c:480, i:95, a:34, q:1, ba:1, v:1, pet:1, mob:1, d:'Studio em prédio novo com rooftop, lavanderia e coworking. Ótimo para morar ou alugar por temporada.'},
   {op:'venda', tipo:'Casa', t:'Casa ampla com garagem', b:'Pedreira', p:480000, c:0, i:140, a:200, q:3, ba:2, v:3, pet:1, mob:0, d:'Casa em terreno de 10x30 com garagem para 3 carros, quintal e espaço para ampliar.'},
   {op:'venda', tipo:'Casa', t:'Casa de esquina', b:'Jurunas', p:320000, c:0, i:90, a:140, q:3, ba:1, v:1, pet:1, mob:0, d:'Casa de esquina com bom potencial comercial. 3 quartos, sala, cozinha e área externa.'},
