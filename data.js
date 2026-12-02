@@ -11,6 +11,7 @@ window.MV_BAIRROS = {
 
 // Campos: op (venda/aluguel), tipo, t (título), b (bairro), p (preço), c (condomínio), i (IPTU mensal),
 // a (área m²), q (quartos), su (suítes), ba (banheiros), v (vagas), pet, mob (mobiliado), d (descrição)
+// real:1 = anúncio real (dados do Instagram da imobiliária); ig = link do post; lazer = itens do condomínio; null = a consultar
 // dest:1 = aparece nos Destaques da página inicial
 window.MV_IMOVEIS = [
   // ---------- VENDA ----------
@@ -18,7 +19,7 @@ window.MV_IMOVEIS = [
   {op:'venda', tipo:'Apartamento', dest:1, t:'Apartamento de 4 suítes em andar alto', b:'Umarizal', p:2650000, c:2400, i:700, a:260, q:4, su:4, ba:6, v:4, pet:1, mob:0, d:'Um apartamento por andar, hall privativo e varanda gourmet integrada. Condomínio com piscina com raia, spa, academia e espaço gourmet.'},
   {op:'venda', tipo:'Casa', dest:1, t:'Casa em condomínio fechado com piscina', b:'Marco', p:2300000, c:1200, i:600, a:480, q:5, su:4, ba:6, v:4, pet:1, mob:0, d:'Casa térrea contemporânea em condomínio com segurança 24h. Piscina com prainha, jardim tropical, área gourmet e suíte master com closet duplo.'},
   {op:'venda', tipo:'Casa', dest:1, t:'Casarão histórico restaurado', b:'Cidade Velha', p:2900000, c:0, i:900, a:620, q:6, su:4, ba:7, v:3, pet:1, mob:0, d:'Casarão com fachada de azulejos portugueses restaurada, pé-direito de 5 metros e pátio interno ajardinado. A poucos passos do Forte do Presépio.'},
-  {op:'venda', tipo:'Apartamento', dest:1, t:'Apartamento de 4 suítes em frente à praça', b:'Batista Campos', p:1950000, c:1900, i:520, a:210, q:4, su:4, ba:5, v:3, pet:1, mob:0, d:'Vista permanente para a Praça Batista Campos. Planta ampla com living para três ambientes, cozinha gourmet e dependência completa.'},
+  {op:'venda', tipo:'Apartamento', dest:1, real:1, t:'Ed. Livello Garden: 2 quartos com suíte', b:'Batista Campos', end:'Av. Conselheiro Furtado', p:850000, c:null, i:null, a:68, q:2, su:1, v:null, pet:1, mob:0, ig:'https://www.instagram.com/p/DXNb4dOifGm/', lazer:['Piscina','Churrasqueira','Sauna','Coworking','Espaço gourmet','Salão de festas','Área pet','Academia'], d:'Apartamento de 68 m² com 2 quartos, sendo 1 suíte, no Ed. Livello Garden, na Av. Conselheiro Furtado. Aceita financiamento. Condomínio com lazer completo: piscina, churrasqueira, sauna, coworking, espaço gourmet, salão de festas, área pet e academia. Marque a sua visita!'},
   {op:'venda', tipo:'Cobertura', t:'Cobertura linear com terraço gourmet', b:'Batista Campos', p:2200000, c:2100, i:640, a:280, q:3, su:3, ba:5, v:3, pet:1, mob:0, d:'Cobertura em um só nível com terraço de 90 m², churrasqueira, piscina de borda e jardim suspenso.'},
   {op:'venda', tipo:'Apartamento', t:'Apartamento de 3 suítes com varanda gourmet', b:'Reduto', p:1250000, c:1350, i:380, a:140, q:3, su:3, ba:4, v:2, pet:1, mob:0, d:'Torre recente, perto da Estação das Docas. Varanda gourmet com fechamento em vidro e acabamento em porcelanato de grande formato.'},
   {op:'venda', tipo:'Casa', t:'Casa contemporânea com jardim', b:'Marco', p:1850000, c:0, i:520, a:380, q:4, su:4, ba:5, v:4, pet:1, mob:0, d:'Projeto assinado com grandes vãos de vidro, jardim de paisagismo tropical, piscina aquecida e home office independente.'},

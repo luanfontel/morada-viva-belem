@@ -394,15 +394,17 @@ function renderDetail(id){
     <div><div class="meta">${esc(x.tipo)} ${ven ? 'à venda' : 'para alugar'} · ${esc(x.b)}, Belém · ${x.cod}</div><h1 style="margin-top:4px">${esc(x.t)}</h1></div>
     <div class="d-price">${brl(x.p)}${ven ? '' : '<span class="meta" style="font-size:14px"> /mês</span>'}</div>
     ${feats(x)}
-    ${ven ? `<div class="cost"><div><span>Preço por m²</span><b>${brl(Math.round(x.p / x.a))}</b></div><div><span>Condomínio</span><span>${x.c ? brl(x.c) : 'Não tem'}</span></div><div><span>IPTU mensal</span><span>${brl(x.i)}</span></div></div>
+    ${ven ? `<div class="cost"><div><span>Preço por m²</span><b>${brl(Math.round(x.p / x.a))}</b></div><div><span>Condomínio</span><span>${x.c == null ? 'A consultar' : x.c ? brl(x.c) : 'Não tem'}</span></div><div><span>IPTU mensal</span><span>${x.i == null ? 'A consultar' : brl(x.i)}</span></div></div>
       ${x.tipo !== 'Terreno' ? `<div class="cost"><h3>Simular financiamento</h3><label class="meta">Entrada: <b id="eTxt"></b><input type="range" id="ent" min="20" max="80" step="5" value="30"></label><label class="meta">Prazo: <b id="pTxt"></b><input type="range" id="prz" min="10" max="35" step="5" value="30"></label><div class="tot"><span>1ª parcela (SAC)</span><span id="parc"></span></div><div class="meta">Estimativa com juros de 11,5% ao ano, sem seguros e taxas.</div></div>` : ''}`
     : `<div class="cost"><div><span>Aluguel</span><span>${brl(x.p)}</span></div><div><span>Condomínio</span><span>${x.c ? brl(x.c) : 'Não tem'}</span></div><div><span>IPTU mensal</span><span>${x.i ? brl(x.i) : 'Incluso'}</span></div><div class="tot"><span>Total por mês</span><span>${brl(total(x))}</span></div></div>
       <div class="meta">Garantias: caução de 3 meses, seguro-fiança ou fiador. Renda sugerida: ${brl(total(x) * 3)}.</div>`}
-    <div><h3 style="margin-bottom:4px">Sobre o imóvel</h3><p style="margin:0;color:var(--soft)">${esc(x.d)}</p></div>
+    <div><h3 style="margin-bottom:4px">Sobre o imóvel</h3><p style="margin:0;color:var(--soft)">${esc(x.d)}</p>${x.end ? `<p class="meta" style="margin:8px 0 0">Endereço: <b>${esc(x.end)}</b>, ${esc(x.b)}</p>` : ''}</div>
+    ${x.lazer ? `<div><h3 style="margin-bottom:8px">Lazer do condomínio</h3><div class="chips-lz">${x.lazer.map(l => `<span>${esc(l)}</span>`).join('')}</div></div>` : ''}
+    ${x.ig ? `<a class="btn ghost" href="${x.ig}" target="_blank" rel="noopener">Ver vídeo no Instagram</a>` : ''}
     <div><h3 style="margin-bottom:6px">Localização aproximada · ${esc(x.b)}</h3><div class="minimap"><iframe title="Mapa do Google: ${esc(x.b)}" src="https://maps.google.com/maps?q=${x.lat.toFixed(5)},${x.lng.toFixed(5)}&z=16&hl=pt-BR&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       <a class="btn ghost" style="margin-top:8px" href="https://www.google.com/maps/search/?api=1&query=${x.lat.toFixed(5)},${x.lng.toFixed(5)}" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
     <form class="form" id="visita"><h3>Agendar visita</h3><div class="row2"><label>Nome<input id="vNome" required autocomplete="name"></label><label>WhatsApp<input id="vTel" type="tel" required autocomplete="tel"></label></div><button class="btn ghost" type="submit">Pedir visita</button><div class="ok" id="vOk" hidden></div></form>
-    <p class="note">Anúncio ilustrativo para demonstração.</p>
+    <p class="note">${x.real ? 'Fotos ilustrativas. Veja o imóvel real no vídeo do Instagram.' : 'Anúncio ilustrativo para demonstração.'}</p>
   </div>
   <div class="d-cta"><a class="btn wa" href="${waLink(x)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+${CFG.whatsapp}">Ligar</a></div>`;
   d.hidden = false; d.scrollTop = 0; initSliders(d);
@@ -416,7 +418,7 @@ $('#waTab').href = waLink(); $('#telTxt').textContent = CFG.telefone || '';
 
 /* ---------- página inicial ---------- */
 function renderHome(){
-  const D = IM.filter(x => x.dest).sort((a, b) => (a.op === b.op ? b.p - a.p : a.op === 'venda' ? -1 : 1));
+  const D = IM.filter(x => x.dest).sort((a, b) => (a.real ? 0 : 1) - (b.real ? 0 : 1) || (a.op === b.op ? b.p - a.p : a.op === 'venda' ? -1 : 1));
   const H = D.find(x => x.op === 'venda' && x.tipo === 'Apartamento') || D[0];
   const hi = $('#heroImg'); if (H && hi) hi.innerHTML = photo(H, 1);
   $('#destCount').textContent = plural(D.length, 'imóvel', 'imóveis');
