@@ -76,6 +76,7 @@ function roomBase(r, g){
   return {o, acc, wx, other: wx === 30 ? 160 : 24};
 }
 function photo(x, k){
+  if (x.fotos) { const f = x.fotos[k] || x.fotos[0]; return `<img src="${f[0]}" alt="${esc(f[1])}" loading="lazy" decoding="async">`; }
   const r = rng(x.id * 13 + k * 101 + 7), g = 'p' + (uid++), T = x.tipo;
   const kinds = {Casa:['fachada','sala','quarto','cozinha'], Sobrado:['fachada','sala','quarto','cozinha'], Apartamento:['predio','sala','quarto','cozinha'], Cobertura:['predio','sala','quarto','cozinha'], Kitnet:['predio','kitnet','cozinha','banheiro'], Comercial:['loja','escritorio','copa','banheiro'], Terreno:['terreno','aereo','muro','planta']}[T];
   const kind = kinds[k];
@@ -138,18 +139,18 @@ function photo(x, k){
 }
 const PHOTO_LBL = {Casa:['Fachada','Sala','Quarto','Cozinha'], Sobrado:['Fachada','Sala','Quarto','Cozinha'], Apartamento:['Prédio','Sala','Quarto','Cozinha'], Cobertura:['Prédio','Living','Suíte','Cozinha'], Kitnet:['Prédio','Ambiente','Cozinha','Banheiro'], Comercial:['Fachada','Sala','Copa','Banheiro'], Terreno:['Vista da rua','Vista aérea','Muro e portão','Medidas']};
 function slider(x){
-  const lbl = PHOTO_LBL[x.tipo];
-  return `<div class="slider" data-slider><div class="slides">${[0,1,2,3].map(k => `<div class="slide">${photo(x, k)}<span class="slbl">${lbl[k]}</span></div>`).join('')}</div>
+  const lbl = x.fotos ? x.fotos.map(f => f[1]) : PHOTO_LBL[x.tipo], ks = lbl.map((_, k) => k);
+  return `<div class="slider" data-slider data-n="${ks.length}"><div class="slides">${ks.map(k => `<div class="slide">${photo(x, k)}<span class="slbl">${esc(lbl[k])}</span></div>`).join('')}</div>
     <button class="sl-nav prev" type="button" data-sl="-1" aria-label="Foto anterior"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="sl-nav next" type="button" data-sl="1" aria-label="Próxima foto"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="dots">${[0,1,2,3].map(k => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div><span class="sl-tag">Imagem ilustrativa</span></div>`;
+    <div class="dots">${ks.map(k => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>${x.fotos ? '<span class="sl-tag real">Fotos reais</span>' : '<span class="sl-tag">Imagem ilustrativa</span>'}</div>`;
 }
 function initSliders(root){
   root.querySelectorAll('[data-slider]').forEach(s => {
     if (s.dataset.ready) return; s.dataset.ready = 1;
     const tr = s.querySelector('.slides'), dots = s.querySelectorAll('.dots i');
     tr.addEventListener('scroll', () => { const i = Math.round(tr.scrollLeft / tr.clientWidth); dots.forEach((d, k) => d.classList.toggle('on', k === i)); }, {passive:true});
-    s.querySelectorAll('[data-sl]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const i = Math.round(tr.scrollLeft / tr.clientWidth) + +b.dataset.sl; tr.scrollTo({left: ((i + 4) % 4) * tr.clientWidth, behavior:'smooth'}); }));
+    s.querySelectorAll('[data-sl]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const i = Math.round(tr.scrollLeft / tr.clientWidth) + +b.dataset.sl; const n = +s.dataset.n || 4; tr.scrollTo({left: ((i + n) % n) * tr.clientWidth, behavior:'smooth'}); }));
   });
 }
 
@@ -404,7 +405,7 @@ function renderDetail(id){
     <div><h3 style="margin-bottom:6px">Localização aproximada · ${esc(x.b)}</h3><div class="minimap"><iframe title="Mapa do Google: ${esc(x.b)}" src="https://maps.google.com/maps?q=${x.lat.toFixed(5)},${x.lng.toFixed(5)}&z=16&hl=pt-BR&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       <a class="btn ghost" style="margin-top:8px" href="https://www.google.com/maps/search/?api=1&query=${x.lat.toFixed(5)},${x.lng.toFixed(5)}" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
     <form class="form" id="visita"><h3>Agendar visita</h3><div class="row2"><label>Nome<input id="vNome" required autocomplete="name"></label><label>WhatsApp<input id="vTel" type="tel" required autocomplete="tel"></label></div><button class="btn ghost" type="submit">Pedir visita</button><div class="ok" id="vOk" hidden></div></form>
-    <p class="note">${x.real ? 'Fotos ilustrativas. Veja o imóvel real no vídeo do Instagram.' : 'Anúncio ilustrativo para demonstração.'}</p>
+    <p class="note">${x.real ? 'Fotos tiradas do vídeo do imóvel. Veja o vídeo completo no Instagram.' : 'Anúncio ilustrativo para demonstração.'}</p>
   </div>
   <div class="d-cta"><a class="btn wa" href="${waLink(x)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+${CFG.whatsapp}">Ligar</a></div>`;
   d.hidden = false; d.scrollTop = 0; initSliders(d);
