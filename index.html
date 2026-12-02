@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Morada Viva Imóveis · Belém</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- MAPA -->
+  <div id="map" aria-label="Mapa de Belém com os imóveis"></div>
+
+  <!-- TOPO: busca + Alugar/Comprar + tipos -->
+  <div class="top">
+    <div class="brand"><span class="logo"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9 9 3l7 6M4.5 7.5V15h9V7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span><b>Morada Viva</b><span class="city">Belém · PA</span></div>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Bairro ou palavra-chave" list="bairros" autocomplete="off" enterkeyhint="search">
+      <datalist id="bairros"></datalist>
+      <button id="btnFiltros" class="ico" type="button" aria-label="Filtros"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="fCount" class="dot" hidden></span></button>
+    </div>
+    <div class="seg" role="tablist" aria-label="Operação">
+      <button role="tab" data-op="aluguel" aria-selected="true">Alugar</button>
+      <button role="tab" data-op="venda" aria-selected="false">Comprar</button>
+    </div>
+    <div class="chips" id="tipos"></div>
+  </div>
+
+  <!-- botões flutuantes -->
+  <button id="btnLocate" class="fab" type="button" aria-label="Minha localização"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg></button>
+
+  <!-- CARROSSEL sobre o mapa -->
+  <div class="peek">
+    <div class="peek-h"><span id="count"></span><button id="btnLista" class="pillbtn" type="button">Ver lista</button></div>
+    <div class="carousel" id="carousel"></div>
+  </div>
+
+  <!-- LISTA (tela) -->
+  <section class="screen" id="scr-lista" hidden>
+    <div class="scr-h"><h1 id="listTitle">Imóveis</h1><select id="ord" class="sel" aria-label="Ordenar"><option value="rel">Relevância</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option><option value="m2">Maior área</option></select></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- FAVORITOS -->
+  <section class="screen" id="scr-favoritos" hidden>
+    <div class="scr-h"><h1>Favoritos</h1></div>
+    <div class="list" id="favs"></div>
+  </section>
+
+  <!-- ANUNCIAR -->
+  <section class="screen" id="scr-anunciar" hidden>
+    <div class="scr-h"><h1>Anuncie seu imóvel</h1></div>
+    <p class="lead">Avaliação gratuita e divulgação no mapa. Você só paga a comissão quando fechar negócio.</p>
+    <form class="form" id="formAnuncio">
+      <div class="row2"><label>Quero<select id="anOp"><option>Alugar</option><option>Vender</option></select></label><label>Tipo<select id="anTipo"></select></label></div>
+      <label>Bairro<input id="anBairro" list="bairros" required></label>
+      <div class="row2"><label>Área (m²)<input id="anArea" type="number" inputmode="numeric" min="10" required></label><label>Quartos<input id="anQ" type="number" inputmode="numeric" min="0" value="2"></label></div>
+      <label>Valor pretendido (R$)<input id="anValor" type="number" inputmode="numeric" min="0"></label>
+      <label>Seu nome<input id="anNome" required autocomplete="name"></label>
+      <label>WhatsApp<input id="anTel" type="tel" required autocomplete="tel" placeholder="(91) 9…"></label>
+      <button class="btn" type="submit">Pedir avaliação gratuita</button>
+      <div class="ok" id="anOk" hidden></div>
+    </form>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="screen" id="scr-contato" hidden>
+    <div class="scr-h"><h1>Fale com a gente</h1></div>
+    <div class="contact">
+      <a class="btn wa" id="waGeral" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      <a class="btn ghost" id="telGeral">Ligar</a>
+      <dl><dt>Endereço</dt><dd>Av. Exemplo, 555 · Nazaré, Belém · PA</dd><dt>Telefone</dt><dd id="telTxt"></dd><dt>Horário</dt><dd>Seg a sex, 8h às 18h · Sáb, 8h às 12h</dd><dt>CRECI</dt><dd>J-00000 (exemplo)</dd></dl>
+      <p class="note">Site de demonstração: imobiliária, anúncios, preços e contatos são fictícios. As imagens são ilustrativas.</p>
+    </div>
+  </section>
+
+  <!-- DETALHE DO IMÓVEL -->
+  <section class="detail" id="detail" hidden></section>
+
+  <!-- FILTROS -->
+  <div class="sheet-bg" id="filtrosBg" hidden></div>
+  <form class="sheet" id="filtros" hidden>
+    <div class="grab"></div>
+    <div class="scr-h"><h2>Filtros</h2><button type="button" class="link" id="fLimpar">Limpar</button></div>
+    <fieldset><legend>Quartos</legend><div class="chips wrap" id="fQ"></div></fieldset>
+    <fieldset><legend id="fMaxLbl">Preço máximo</legend><input type="range" id="fMax"><div class="rangeval" id="fMaxTxt"></div></fieldset>
+    <fieldset><legend>Características</legend><div class="chips wrap" id="fExtras"></div></fieldset>
+    <button class="btn" type="submit" id="fAplicar">Ver imóveis</button>
+  </form>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- NAVEGAÇÃO INFERIOR -->
+  <nav class="tabbar" aria-label="Principal">
+    <a href="#" data-tab="mapa" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Mapa</a>
+    <a href="#lista" data-tab="lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Lista</a>
+    <a href="#favoritos" data-tab="favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Favoritos</a>
+    <a href="#anunciar" data-tab="anunciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Anunciar</a>
+    <a href="#contato" data-tab="contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Contato</a>
+  </nav>
+</div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
