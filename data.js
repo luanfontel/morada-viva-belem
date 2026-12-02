@@ -1,46 +1,37 @@
-// Anúncios ILUSTRATIVOS em Belém (PA). Preços, endereços e imóveis são fictícios.
+// Anúncios ILUSTRATIVOS de alto padrão em Belém (PA). Preços, endereços e imóveis são fictícios.
 window.MV_BAIRROS = {
-  'Cidade Velha': [-1.4600, -48.4985],
+  'Umarizal': [-1.4440, -48.4880],
+  'Nazaré': [-1.4535, -48.4840],
   'Batista Campos': [-1.4600, -48.4915],
   'Reduto': [-1.4482, -48.4955],
-  'Nazaré': [-1.4535, -48.4840],
-  'Umarizal': [-1.4440, -48.4880],
-  'Fátima': [-1.4420, -48.4770],
-  'São Brás': [-1.4520, -48.4710],
+  'Cidade Velha': [-1.4600, -48.4985],
   'Marco': [-1.4350, -48.4640],
-  'Pedreira': [-1.4300, -48.4740],
-  'Telégrafo': [-1.4310, -48.4850],
-  'Jurunas': [-1.4690, -48.4920],
-  'Guamá': [-1.4720, -48.4700]
+  'Fátima': [-1.4420, -48.4770]
 };
 
+// Campos: op (venda/aluguel), tipo, t (título), b (bairro), p (preço), c (condomínio), i (IPTU mensal),
+// a (área m²), q (quartos), su (suítes), ba (banheiros), v (vagas), pet, mob (mobiliado), d (descrição)
 // dest:1 = aparece nos Destaques da página inicial
 window.MV_IMOVEIS = [
-  // ---------- ALUGUEL ----------
-  {op:'aluguel', tipo:'Kitnet', t:'Kitnet mobiliada perto da Doca', b:'Umarizal', p:1100, c:0, i:0, a:24, q:1, ba:1, v:0, pet:0, mob:1, d:'Kitnet mobiliada com ar-condicionado, cama de casal, frigobar e cooktop. Água e internet inclusas no aluguel. A poucos minutos a pé da Doca de Souza Franco.'},
-  {op:'aluguel', tipo:'Kitnet', t:'Kitnet ao lado da universidade', b:'Guamá', p:750, c:0, i:0, a:20, q:1, ba:1, v:0, pet:1, mob:0, d:'Ideal para estudantes. Kitnet térrea com banheiro privativo, pia e espaço para fogão. Portão eletrônico e câmeras.'},
-  {op:'aluguel', tipo:'Kitnet', t:'Kitnet com área de serviço', b:'Marco', p:850, c:0, i:0, a:26, q:1, ba:1, v:0, pet:1, mob:0, d:'Kitnet com área de serviço coberta e caixa d’água própria. Rua tranquila, perto de supermercado e linhas de ônibus.'},
-  {op:'aluguel', tipo:'Kitnet', t:'Kitnet na Cidade Velha', b:'Cidade Velha', p:900, c:0, i:0, a:22, q:1, ba:1, v:0, pet:0, mob:1, d:'Kitnet mobiliada em casarão adaptado, perto do Ver-o-Peso e da Estação das Docas. Energia individual.'},
-  {op:'aluguel', tipo:'Apartamento', t:'Apartamento 2 quartos com varanda', b:'Nazaré', p:2600, c:650, i:90, a:68, q:2, ba:2, v:1, pet:1, mob:0, d:'Apartamento com 1 suíte, varanda, armários planejados na cozinha e nos quartos. Prédio com piscina e portaria 24h.'},
-  {op:'aluguel', tipo:'Apartamento', dest:1, t:'Apartamento 3 suítes com vista para a baía', b:'Umarizal', p:5200, c:1300, i:220, a:120, q:3, ba:4, v:2, pet:1, mob:0, d:'Andar alto com vista para a Baía do Guajará. Varanda gourmet, 3 suítes, dependência completa e lazer com academia e salão de festas.'},
-  {op:'aluguel', tipo:'Apartamento', t:'Apartamento compacto mobiliado', b:'Batista Campos', p:2200, c:520, i:70, a:45, q:1, ba:1, v:1, pet:0, mob:1, d:'Mobiliado e equipado, pronto para morar. A duas quadras da Praça Batista Campos. Prédio com elevador e vaga coberta.'},
-  {op:'aluguel', tipo:'Apartamento', t:'Apartamento 2 quartos perto do Bosque', b:'Marco', p:1800, c:480, i:60, a:58, q:2, ba:1, v:1, pet:1, mob:0, d:'Apartamento ventilado, nascente, com área de serviço separada. Perto do Bosque Rodrigues Alves.'},
-  {op:'aluguel', tipo:'Casa', t:'Casa com quintal e 2 vagas', b:'Marco', p:2400, c:0, i:110, a:130, q:3, ba:2, v:2, pet:1, mob:0, d:'Casa térrea com 3 quartos (1 suíte), quintal com mangueira, garagem para 2 carros e área de churrasqueira.'},
-  {op:'aluguel', tipo:'Casa', t:'Casa térrea reformada', b:'Pedreira', p:1700, c:0, i:80, a:100, q:2, ba:1, v:1, pet:1, mob:0, d:'Reformada recentemente: piso novo, telhado revisado e pintura. Rua asfaltada e próxima de feira e comércio.'},
-  {op:'aluguel', tipo:'Casa', dest:1, t:'Casa com piscina', b:'Telégrafo', p:3800, c:0, i:160, a:180, q:4, ba:3, v:3, pet:1, mob:0, d:'Casa ampla com piscina, varanda e 4 quartos. Portão automático e cerca elétrica.'},
-  {op:'aluguel', tipo:'Sobrado', t:'Sobrado em vila fechada', b:'Fátima', p:3000, c:200, i:120, a:150, q:3, ba:3, v:2, pet:1, mob:0, d:'Sobrado em vila com portão e segurança. 3 quartos no andar de cima, sala ampla e cozinha americana.'},
-  {op:'aluguel', tipo:'Comercial', t:'Ponto comercial com vitrine', b:'São Brás', p:3500, c:0, i:180, a:60, q:0, ba:1, v:0, pet:0, mob:0, d:'Loja térrea com vitrine para a rua, porta de enrolar e banheiro. Grande fluxo de pedestres, perto do Mercado de São Brás.'},
-
   // ---------- VENDA ----------
-  {op:'venda', tipo:'Apartamento', dest:1, t:'Apartamento alto padrão, 3 suítes', b:'Umarizal', p:1150000, c:1400, i:380, a:135, q:3, ba:4, v:2, pet:1, mob:0, d:'Andar alto, varanda gourmet, 3 suítes e 2 vagas. Condomínio clube com piscina, academia e quadra.'},
-  {op:'venda', tipo:'Apartamento', t:'Apartamento 2 quartos com lazer', b:'Marco', p:420000, c:550, i:120, a:64, q:2, ba:2, v:1, pet:1, mob:0, d:'Apartamento com suíte, varanda e lazer completo. Aceita financiamento e FGTS.'},
-  {op:'venda', tipo:'Apartamento', dest:1, t:'Apartamento reformado perto da Praça', b:'Nazaré', p:680000, c:900, i:200, a:95, q:3, ba:2, v:2, pet:1, mob:0, d:'Totalmente reformado, com 3 quartos e cozinha integrada. Perto da Basílica de Nazaré e da Praça da República.'},
-  {op:'venda', tipo:'Apartamento', t:'Studio novo com rooftop', b:'Batista Campos', p:365000, c:480, i:95, a:34, q:1, ba:1, v:1, pet:1, mob:1, d:'Studio em prédio novo com rooftop, lavanderia e coworking. Ótimo para morar ou alugar por temporada.'},
-  {op:'venda', tipo:'Casa', t:'Casa ampla com garagem', b:'Pedreira', p:480000, c:0, i:140, a:200, q:3, ba:2, v:3, pet:1, mob:0, d:'Casa em terreno de 10x30 com garagem para 3 carros, quintal e espaço para ampliar.'},
-  {op:'venda', tipo:'Casa', t:'Casa de esquina', b:'Jurunas', p:320000, c:0, i:90, a:140, q:3, ba:1, v:1, pet:1, mob:0, d:'Casa de esquina com bom potencial comercial. 3 quartos, sala, cozinha e área externa.'},
-  {op:'venda', tipo:'Casa', dest:1, t:'Casa histórica restaurada', b:'Cidade Velha', p:850000, c:0, i:240, a:260, q:4, ba:3, v:1, pet:1, mob:0, d:'Casarão com fachada de azulejos restaurada, pé-direito alto e pátio interno. Perto do Forte do Presépio.'},
-  {op:'venda', tipo:'Sobrado', dest:1, t:'Sobrado com terraço', b:'São Brás', p:590000, c:0, i:160, a:210, q:4, ba:3, v:2, pet:1, mob:0, d:'Sobrado com terraço no segundo andar, 4 quartos (2 suítes) e garagem coberta.'},
-  {op:'venda', tipo:'Kitnet', t:'Kitnet para investir', b:'Guamá', p:150000, c:0, i:40, a:28, q:1, ba:1, v:0, pet:0, mob:0, d:'Kitnet já alugada, com renda de R$ 750 por mês. Perto da universidade, com alta procura.'},
-  {op:'venda', tipo:'Terreno', t:'Terreno 10x30 murado', b:'Telégrafo', p:260000, c:0, i:60, a:300, q:0, ba:0, v:0, pet:0, mob:0, d:'Terreno plano e murado, documentação em dia. Bom para casa ou pequeno prédio.'},
-  {op:'venda', tipo:'Comercial', t:'Sala comercial em torre', b:'Reduto', p:390000, c:750, i:150, a:42, q:0, ba:1, v:1, pet:0, mob:0, d:'Sala em torre empresarial com recepção, 1 vaga e vista para a cidade. Entregue com piso e forro.'}
+  {op:'venda', tipo:'Cobertura', dest:1, t:'Cobertura duplex com vista para a baía', b:'Umarizal', p:4800000, c:3200, i:1100, a:420, q:4, su:4, ba:6, v:5, pet:1, mob:0, d:'Duplex no último andar com piscina privativa, deck gourmet e vista aberta para a Baía do Guajará. Living com pé-direito duplo, adega climatizada e automação completa.'},
+  {op:'venda', tipo:'Apartamento', dest:1, t:'Apartamento de 4 suítes em andar alto', b:'Umarizal', p:2650000, c:2400, i:700, a:260, q:4, su:4, ba:6, v:4, pet:1, mob:0, d:'Um apartamento por andar, hall privativo e varanda gourmet integrada. Condomínio com piscina com raia, spa, academia e espaço gourmet.'},
+  {op:'venda', tipo:'Casa', dest:1, t:'Casa em condomínio fechado com piscina', b:'Marco', p:2300000, c:1200, i:600, a:480, q:5, su:4, ba:6, v:4, pet:1, mob:0, d:'Casa térrea contemporânea em condomínio com segurança 24h. Piscina com prainha, jardim tropical, área gourmet e suíte master com closet duplo.'},
+  {op:'venda', tipo:'Casa', dest:1, t:'Casarão histórico restaurado', b:'Cidade Velha', p:2900000, c:0, i:900, a:620, q:6, su:4, ba:7, v:3, pet:1, mob:0, d:'Casarão com fachada de azulejos portugueses restaurada, pé-direito de 5 metros e pátio interno ajardinado. A poucos passos do Forte do Presépio.'},
+  {op:'venda', tipo:'Apartamento', dest:1, t:'Apartamento de 4 suítes em frente à praça', b:'Batista Campos', p:1950000, c:1900, i:520, a:210, q:4, su:4, ba:5, v:3, pet:1, mob:0, d:'Vista permanente para a Praça Batista Campos. Planta ampla com living para três ambientes, cozinha gourmet e dependência completa.'},
+  {op:'venda', tipo:'Cobertura', t:'Cobertura linear com terraço gourmet', b:'Batista Campos', p:2200000, c:2100, i:640, a:280, q:3, su:3, ba:5, v:3, pet:1, mob:0, d:'Cobertura em um só nível com terraço de 90 m², churrasqueira, piscina de borda e jardim suspenso.'},
+  {op:'venda', tipo:'Apartamento', t:'Apartamento de 3 suítes com varanda gourmet', b:'Reduto', p:1250000, c:1350, i:380, a:140, q:3, su:3, ba:4, v:2, pet:1, mob:0, d:'Torre recente, perto da Estação das Docas. Varanda gourmet com fechamento em vidro e acabamento em porcelanato de grande formato.'},
+  {op:'venda', tipo:'Casa', t:'Casa contemporânea com jardim', b:'Marco', p:1850000, c:0, i:520, a:380, q:4, su:4, ba:5, v:4, pet:1, mob:0, d:'Projeto assinado com grandes vãos de vidro, jardim de paisagismo tropical, piscina aquecida e home office independente.'},
+  {op:'venda', tipo:'Apartamento', t:'Apartamento garden com área externa', b:'Nazaré', p:1390000, c:1600, i:400, a:190, q:3, su:3, ba:4, v:3, pet:1, mob:0, d:'Garden com 60 m² de área externa privativa, ideal para quem quer quintal com a segurança de um condomínio.'},
+  {op:'venda', tipo:'Apartamento', t:'Apartamento de 3 suítes com vista para o rio', b:'Reduto', p:1680000, c:1500, i:450, a:175, q:3, su:3, ba:4, v:3, pet:1, mob:0, d:'Andar alto com vista para o rio. Entregue com ar-condicionado em todos os ambientes e marcenaria planejada.'},
+  {op:'venda', tipo:'Comercial', t:'Sala corporativa em torre empresarial', b:'Umarizal', p:1100000, c:1500, i:380, a:120, q:0, su:0, ba:2, v:3, pet:0, mob:0, d:'Laje corporativa com recepção, 3 vagas e vista panorâmica. Prédio com heliponto, gerador e controle de acesso.'},
+
+  // ---------- ALUGUEL ----------
+  {op:'aluguel', tipo:'Cobertura', dest:1, t:'Cobertura com piscina privativa', b:'Nazaré', p:24000, c:3000, i:900, a:380, q:4, su:4, ba:6, v:4, pet:1, mob:1, d:'Cobertura mobiliada por arquiteto, com piscina privativa, sauna e terraço com vista para a cidade. Pronta para morar.'},
+  {op:'aluguel', tipo:'Apartamento', dest:1, t:'Apartamento de 4 suítes mobiliado com vista', b:'Umarizal', p:18000, c:2400, i:700, a:260, q:4, su:4, ba:6, v:4, pet:1, mob:1, d:'Totalmente mobiliado e equipado, com vista para a baía. Condomínio com lazer completo e serviços pay-per-use.'},
+  {op:'aluguel', tipo:'Casa', t:'Casa em condomínio com área de lazer', b:'Marco', p:15000, c:1200, i:550, a:420, q:4, su:4, ba:5, v:4, pet:1, mob:0, d:'Casa ampla em condomínio fechado, com piscina, espaço gourmet e jardim. Segurança 24h.'},
+  {op:'aluguel', tipo:'Casa', t:'Casa com piscina e jardim', b:'Fátima', p:13000, c:0, i:450, a:350, q:4, su:3, ba:5, v:4, pet:1, mob:0, d:'Casa térrea com piscina, varanda gourmet e jardim com mangueiras centenárias. Portaria remota e cerca elétrica.'},
+  {op:'aluguel', tipo:'Apartamento', t:'Apartamento de 3 suítes decorado', b:'Batista Campos', p:11500, c:1800, i:450, a:170, q:3, su:3, ba:4, v:3, pet:1, mob:1, d:'Decorado e mobiliado, com varanda gourmet e vista para a praça. Ideal para executivos e famílias.'},
+  {op:'aluguel', tipo:'Apartamento', t:'Apartamento perto da Estação das Docas', b:'Reduto', p:9800, c:1400, i:380, a:145, q:3, su:3, ba:4, v:2, pet:1, mob:0, d:'Torre recente com lazer completo, a poucos minutos a pé da Estação das Docas.'},
+  {op:'aluguel', tipo:'Comercial', t:'Sala corporativa mobiliada', b:'Nazaré', p:8500, c:1300, i:350, a:95, q:0, su:0, ba:2, v:2, pet:0, mob:1, d:'Sala mobiliada com sala de reunião, copa e recepção. Pronta para uso, em prédio com auditório.'}
 ];

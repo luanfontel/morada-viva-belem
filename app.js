@@ -3,7 +3,7 @@
 const CFG = window.MV_CONFIG || {};
 const BAIRROS = window.MV_BAIRROS;
 const CENTER = [-1.4500, -48.4830];
-const TIPOS = ['Casa', 'Apartamento', 'Kitnet', 'Sobrado', 'Comercial', 'Terreno'];
+const TIPOS = ['Apartamento', 'Cobertura', 'Casa', 'Comercial'];
 const $ = s => document.querySelector(s);
 
 /* ---------- dados ---------- */
@@ -77,7 +77,7 @@ function roomBase(r, g){
 }
 function photo(x, k){
   const r = rng(x.id * 13 + k * 101 + 7), g = 'p' + (uid++), T = x.tipo;
-  const kinds = {Casa:['fachada','sala','quarto','cozinha'], Sobrado:['fachada','sala','quarto','cozinha'], Apartamento:['predio','sala','quarto','cozinha'], Kitnet:['predio','kitnet','cozinha','banheiro'], Comercial:['loja','escritorio','copa','banheiro'], Terreno:['terreno','aereo','muro','planta']}[T];
+  const kinds = {Casa:['fachada','sala','quarto','cozinha'], Sobrado:['fachada','sala','quarto','cozinha'], Apartamento:['predio','sala','quarto','cozinha'], Cobertura:['predio','sala','quarto','cozinha'], Kitnet:['predio','kitnet','cozinha','banheiro'], Comercial:['loja','escritorio','copa','banheiro'], Terreno:['terreno','aereo','muro','planta']}[T];
   const kind = kinds[k];
   if (kind === 'fachada' || kind === 'terreno' || kind === 'kitnet' || kind === 'escritorio') return art(x);
   if (kind === 'sala') return art({...x, tipo:'Apartamento'});
@@ -136,7 +136,7 @@ function photo(x, k){
   }
   return art(x);
 }
-const PHOTO_LBL = {Casa:['Fachada','Sala','Quarto','Cozinha'], Sobrado:['Fachada','Sala','Quarto','Cozinha'], Apartamento:['Prédio','Sala','Quarto','Cozinha'], Kitnet:['Prédio','Ambiente','Cozinha','Banheiro'], Comercial:['Fachada','Sala','Copa','Banheiro'], Terreno:['Vista da rua','Vista aérea','Muro e portão','Medidas']};
+const PHOTO_LBL = {Casa:['Fachada','Sala','Quarto','Cozinha'], Sobrado:['Fachada','Sala','Quarto','Cozinha'], Apartamento:['Prédio','Sala','Quarto','Cozinha'], Cobertura:['Prédio','Living','Suíte','Cozinha'], Kitnet:['Prédio','Ambiente','Cozinha','Banheiro'], Comercial:['Fachada','Sala','Copa','Banheiro'], Terreno:['Vista da rua','Vista aérea','Muro e portão','Medidas']};
 function slider(x){
   const lbl = PHOTO_LBL[x.tipo];
   return `<div class="slider" data-slider><div class="slides">${[0,1,2,3].map(k => `<div class="slide">${photo(x, k)}<span class="slbl">${lbl[k]}</span></div>`).join('')}</div>
@@ -164,6 +164,7 @@ function feats(x){
   const f = [];
   f.push({n:x.a, l:'m²'});
   if (x.q) f.push({n:x.q, l:x.q === 1 ? 'quarto' : 'quartos'});
+  if (x.su) f.push({n:x.su, l:x.su === 1 ? 'suíte' : 'suítes'});
   if (x.ba) f.push({n:x.ba, l:x.ba === 1 ? 'banheiro' : 'banheiros'});
   if (x.v) f.push({n:x.v, l:x.v === 1 ? 'garagem' : 'garagens'});
   if (/piscina/i.test(x.t + x.d)) f.push({i:'pool', l:'Piscina'});
@@ -192,7 +193,7 @@ function card(x, sel){
 
 /* ---------- estado e filtros ---------- */
 const S = {op:'aluguel', tipo:'', q:'', quartos:0, max:0, vaga:0, pet:0, mob:0, ord:'rel', sel:null};
-const MAXR = {aluguel:{min:500, max:6000, step:100}, venda:{min:100000, max:1200000, step:10000}};
+const MAXR = {aluguel:{min:5000, max:30000, step:500}, venda:{min:800000, max:6000000, step:50000}};
 function filtered(){
   const q = norm(S.q.trim());
   let r = IM.filter(x => x.op === S.op && (!S.tipo || x.tipo === S.tipo) && (!q || norm(x.b + ' ' + x.t + ' ' + x.tipo).includes(q))
@@ -232,7 +233,7 @@ function leafletMap(el, opts = {}){
 
 /* OpenFreeMap (gratuito, sem chave) com MapLibre GL */
 function freeMap(el){
-  const m = new maplibregl.Map({container:el, style:'https://tiles.openfreemap.org/styles/positron', center:[CENTER[1], CENTER[0]], zoom:13.5, attributionControl:{compact:true}, pitchWithRotate:false, dragRotate:false});
+  const m = new maplibregl.Map({container:el, style:'https://tiles.openfreemap.org/styles/liberty', center:[CENTER[1], CENTER[0]], zoom:13.5, attributionControl:{compact:true}, pitchWithRotate:false, dragRotate:false});
   m.touchZoomRotate.disableRotation();
   const marks = new Map(); let me = null;
   return {
@@ -417,7 +418,7 @@ $('#waTab').href = waLink(); $('#telTxt').textContent = CFG.telefone || '';
 function renderHome(){
   const D = IM.filter(x => x.dest).sort((a, b) => (a.op === b.op ? b.p - a.p : a.op === 'venda' ? -1 : 1));
   const H = D.find(x => x.op === 'venda' && x.tipo === 'Apartamento') || D[0];
-  if (H) $('#heroImg').innerHTML = photo(H, 1);
+  const hi = $('#heroImg'); if (H && hi) hi.innerHTML = photo(H, 1);
   $('#destCount').textContent = plural(D.length, 'imóvel', 'imóveis');
   $('#destaques').innerHTML = D.map(x => { const al = x.op === 'aluguel'; return `<article class="feat" data-id="${x.id}">
     ${slider(x)}<button class="fav onimg" type="button" data-fav="${x.id}" aria-pressed="${favs.has(x.id)}" aria-label="Favoritar">${heart(favs.has(x.id))}</button><span class="badge-op ${al ? 'al' : 've'}">${al ? 'Aluguel' : 'Venda'}</span>
@@ -427,7 +428,7 @@ function renderHome(){
       <div class="feat-cta"><a class="btn ghost" href="#imovel-${x.id}">Ver detalhes</a><a class="btn wa" href="${waLink(x)}" target="_blank" rel="noopener">WhatsApp</a></div>
     </div></article>`; }).join('');
   initSliders($('#destaques'));
-  const Q = [['aluguel','Kitnet','Kitnets para alugar'],['aluguel','Apartamento','Apartamentos para alugar'],['aluguel','Casa','Casas para alugar'],['venda','Apartamento','Apartamentos à venda'],['venda','Casa','Casas à venda'],['venda','Terreno','Terrenos à venda']];
+  const Q = [['venda','Cobertura','Coberturas à venda'],['venda','Apartamento','Apartamentos à venda'],['venda','Casa','Casas à venda'],['aluguel','Cobertura','Coberturas para alugar'],['aluguel','Apartamento','Apartamentos para alugar'],['aluguel','Casa','Casas para alugar']];
   $('#quick').innerHTML = Q.map(([op, t, l]) => `<button type="button" class="qk" data-op="${op}" data-t="${t}"><b>${l}</b><span>${IM.filter(x => x.op === op && x.tipo === t).length} no mapa</span></button>`).join('');
 }
 function goMap(op, tipo){ S.op = op; S.tipo = tipo || ''; S.max = 0; location.hash = 'mapa'; setTimeout(() => renderAll(true), 60); }
