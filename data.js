@@ -6,7 +6,8 @@ window.MV_BAIRROS = {
   'Reduto': [-1.4482, -48.4955],
   'Cidade Velha': [-1.4600, -48.4985],
   'Marco': [-1.4350, -48.4640],
-  'Fátima': [-1.4420, -48.4770]
+  'Fátima': [-1.4420, -48.4770],
+  'Pedreira': [-1.4385, -48.4700]
 };
 
 // Campos: op (venda/aluguel), tipo, t (título), b (bairro), p (preço), c (condomínio), i (IPTU mensal),
@@ -28,6 +29,7 @@ window.MV_IMOVEIS = [
   {op:'venda', tipo:'Comercial', t:'Sala corporativa em torre empresarial', b:'Umarizal', p:1100000, c:1500, i:380, a:120, q:0, su:0, ba:2, v:3, pet:0, mob:0, d:'Laje corporativa com recepção, 3 vagas e vista panorâmica. Prédio com heliponto, gerador e controle de acesso.'},
 
   // ---------- ALUGUEL ----------
+  {op:'aluguel', tipo:'Apartamento', dest:1, real:1, incl:1, t:'Ed. Residencial Vitória: 3 quartos com suíte', b:'Pedreira', end:'Tv. Humaitá', p:4800, c:0, i:0, a:86, q:3, su:1, ba:2, v:2, pet:0, mob:0, ig:'https://www.instagram.com/meuimovelfenix/reel/DhFmJOTKPDr/', lazer:['Área de lazer','Academia'], d:'Apartamento de 86 m² no Ed. Residencial Vitória, na Tv. Humaitá, com 3 quartos, sendo 1 suíte, móveis modulados, andar alto, nascente e 2 vagas de garagem. Aluguel de R$ 4.800 com condomínio e IPTU inclusos. Condomínio com área de lazer e academia. Veja o vídeo do imóvel e agende sua visita!'},
   {op:'aluguel', tipo:'Cobertura', dest:1, t:'Cobertura com piscina privativa', b:'Nazaré', p:24000, c:3000, i:900, a:380, q:4, su:4, ba:6, v:4, pet:1, mob:1, d:'Cobertura mobiliada por arquiteto, com piscina privativa, sauna e terraço com vista para a cidade. Pronta para morar.'},
   {op:'aluguel', tipo:'Apartamento', dest:1, t:'Apartamento de 4 suítes mobiliado com vista', b:'Umarizal', p:18000, c:2400, i:700, a:260, q:4, su:4, ba:6, v:4, pet:1, mob:1, d:'Totalmente mobiliado e equipado, com vista para a baía. Condomínio com lazer completo e serviços pay-per-use.'},
   {op:'aluguel', tipo:'Casa', t:'Casa em condomínio com área de lazer', b:'Marco', p:15000, c:1200, i:550, a:420, q:4, su:4, ba:5, v:4, pet:1, mob:0, d:'Casa ampla em condomínio fechado, com piscina, espaço gourmet e jardim. Segurança 24h.'},
