@@ -351,3 +351,35 @@ h1,h2,.price,.d-price{font-family:"Cormorant Garamond",Georgia,serif;font-weight
 .sl-3d{background:var(--accent);color:#fff;font-size:16px;font-weight:700;padding:11px 20px;border-radius:3px;box-shadow:0 6px 18px rgba(13,42,74,.35)}
 .sl-3d:hover{background:#c9661a}
 .sl-tags{bottom:14px;right:14px;gap:8px;z-index:6}
+
+/* ===== escala desktop 1920x1080 ===== */
+@media (min-width:1400px){
+  body{font-size:18px}
+  .tabbar{height:84px;padding:0 64px}
+  .tabbar a{font-size:17px;padding:18px 30px}
+  .screen,.screen.home,.detail{padding-top:84px}
+  .h-brand{top:84px;padding:26px 64px}
+  .logo-img{width:58px;height:58px}
+  .brand-t b{font-size:30px}.brand-t small{font-size:11px}
+  .hero{min-height:calc(100dvh - 84px)}
+  .hero-in{padding:0 64px 10vh;max-width:1240px}
+  .hero h1{font-size:110px}
+  .hero p{font-size:25px;max-width:760px}
+  .hero-k{font-size:14px}
+  .hero-search{padding:14px}
+  .hero-search label{padding:12px 28px}
+  .hero-search select,.hero-search input{font-size:21px}
+  .hero-search .btn{min-height:72px;padding:0 64px;font-size:20px}
+  .home .sec-h,.home .feat-list,.home .quick,.home .h-contact{margin-left:64px;margin-right:64px}
+  .feat-list{grid-template-columns:repeat(3,1fr);gap:28px}
+  .list{grid-template-columns:repeat(3,1fr);gap:28px}
+  .btn{min-height:58px;padding:16px 34px;font-size:17px}
+  .chip{padding:14px 26px;font-size:16px}
+  .seg button{padding:16px 34px;font-size:17px}
+  .card h3,.feat h3{font-size:22px}
+  .price{font-size:34px}
+  .meta{font-size:16px}
+  .sl-3d{font-size:17px;padding:13px 24px}
+  .top{width:620px;top:108px;left:32px;padding:26px}
+  .peek{width:620px;left:32px}
+}
