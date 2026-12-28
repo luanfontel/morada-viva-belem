@@ -285,6 +285,5 @@ playBtn.onclick=()=>{mode='tour';ceiling.visible=true;controls.enabled=false;pla
 document.getElementById('restart').onclick=()=>{seg=0;SEG=stops[0].dur;t0=performance.now();roomEl.textContent=stops[0].name;setCam(stops[0].pos,stops[0].look);playing=true;playBtn.textContent='⏸ Pausar o tour';};
 // sem liberdade: cliente só assiste ao percurso guiado
 controls.enabled=false;
- dir.applyAxisAngle(right,-dy);camera.lookAt(camera.position.clone().add(dir));});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 </script></body></html>
