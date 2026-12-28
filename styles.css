@@ -383,3 +383,8 @@ h1,h2,.price,.d-price{font-family:"Cormorant Garamond",Georgia,serif;font-weight
   .top{width:620px;top:108px;left:32px;padding:26px}
   .peek{width:620px;left:32px}
 }
+.hero-search label{flex:1 1 0;min-width:0}
+.hero-search label.grow{flex:2 1 0}
+.hero-search select,.hero-search input{width:100%;min-width:0;text-overflow:ellipsis}
+.hero-search .btn{flex:0 0 230px;background:var(--accent)!important;color:#fff!important}
+.hero-search .btn:hover{background:#c9661a!important}
