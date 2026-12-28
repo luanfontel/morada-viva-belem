@@ -282,17 +282,9 @@ requestAnimationFrame(tick);
 const playBtn=document.getElementById('play');
 playBtn.onclick=()=>{mode='tour';ceiling.visible=true;controls.enabled=false;playing=!playing;t0=performance.now();
  if(seg>=stops.length-1&&playing){seg=0;SEG=stops[0].dur;roomEl.textContent=stops[0].name;} playBtn.textContent=playing?'⏸ Pausar o tour':'▶ Continuar o tour';};
- camera.position.set(-3.5,12.5,14.5);controls.target.set(5.5,0,3.9);roomEl.textContent='Vista de cima · planta estimada 86 m²';};
- camera.position.set(4.9,1.62,7.15);controls.target.set(2.2,1.25,5.2);roomEl.textContent='Explorar livre';};
 document.getElementById('restart').onclick=()=>{seg=0;SEG=stops[0].dur;t0=performance.now();roomEl.textContent=stops[0].name;setCam(stops[0].pos,stops[0].look);playing=true;playBtn.textContent='⏸ Pausar o tour';};
 // sem liberdade: cliente só assiste ao percurso guiado
-let drag=null; controls.enabled=false;
-renderer.domElement.addEventListener('pointerdown',e=>{if(mode==='tour'&&!playing)drag={x:e.clientX,y:e.clientY};});
-addEventListener('pointerup',()=>drag=null);
-addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)*.004,dy=(e.clientY-drag.y)*.003;drag={x:e.clientX,y:e.clientY};
- const dir=new THREE.Vector3();camera.getWorldDirection(dir);
- dir.applyAxisAngle(new THREE.Vector3(0,1,0),-dx);
- const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0)).normalize();
+controls.enabled=false;
  dir.applyAxisAngle(right,-dy);camera.lookAt(camera.position.clone().add(dir));});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 </script></body></html>
