@@ -1,25 +1,232 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Modelo 3D — Residencial Vitória (86 m²)</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#fff}#ui{position:fixed;left:12px;top:12px;background:rgba(0,0,0,.65);padding:12px 14px;border-radius:12px;max-width:340px;line-height:1.35}#ui h1{font-size:18px;margin:0 0 6px}#ui p{font-size:13px;margin:4px 0;color:#ddd}button{margin:6px 6px 0 0;padding:8px 10px;border:0;border-radius:8px;cursor:pointer}canvas{display:block}</style>
+<title>Tour 3D — Residencial Vitória</title>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d2a4a;color:#fff;overflow:hidden}
+#ui{position:fixed;left:18px;top:18px;z-index:10;background:rgba(9,30,54,.82);backdrop-filter:blur(10px);padding:18px 20px;border-radius:6px;max-width:380px;line-height:1.4;border-top:3px solid #e07a1f}
+#ui h1{font-family:Georgia,serif;font-size:26px;margin:0 0 4px;font-weight:600}
+#ui p{font-size:13px;margin:4px 0;color:#dbe5ef}
+#room{font-size:15px;font-weight:700;color:#f2b27a;letter-spacing:.06em;text-transform:uppercase;margin-top:10px}
+button{margin:8px 6px 0 0;padding:11px 16px;border:0;border-radius:4px;cursor:pointer;font-weight:700;font-size:14px;background:#fff;color:#0d2a4a}
+button.primary{background:#e07a1f;color:#fff}
+button:hover{filter:brightness(1.08)}
+#hint{position:fixed;right:18px;bottom:16px;z-index:10;background:rgba(9,30,54,.75);padding:10px 14px;border-radius:6px;font-size:13px}
+canvas{display:block}
+</style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head>
-<body><div id="ui"><h1>Residencial Vitória — áreas internas</h1><p>86 m² · 3 quartos (1 suíte) · 2 banheiros · varanda com rede · cozinha com modulados brancos e granito escuro.</p><p>Arraste para girar, role para zoom. Planta e medidas estimadas a partir do vídeo (86 m²); o apartamento estava vazio, por isso sem móveis soltos.</p><button id="top">Vista de cima</button><button id="iso">Vista 3D</button><button id="walk">Vista baixa</button></div>
+<body>
+<div id="ui"><h1>Residencial Vitória</h1><p>Tour interno igual ao percurso do vídeo: sala, varanda com rede, cozinha de modulados brancos e granito escuro, área de serviço, corredor, quartos e banheiro.</p>
+<div id="room">Sala de estar / jantar</div>
+<button class="primary" id="play">▶ Fazer o tour do vídeo</button><button id="doll">Vista de cima</button><button id="free">Explorar livre</button>
+<p>Apartamento vazio, como no vídeo. Planta estimada para os 86 m².</p></div>
+<div id="hint">Arraste para olhar ao redor · role para aproximar</div>
 <script type="module">
-import * as THREE from 'three'; import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-const boxes=[{"name": "Piso Varanda", "x": 0, "z": 4.6, "w": 1.6, "d": 3.2, "h": 0.06, "y": 0, "color": "#d8cfc0", "opacity": 1}, {"name": "Piso Sala de estar/jantar", "x": 1.6, "z": 3.8, "w": 3.8, "d": 4.0, "h": 0.06, "y": 0, "color": "#e7ddcb", "opacity": 1}, {"name": "Piso Cozinha", "x": 1.6, "z": 1.2, "w": 3.8, "d": 2.6, "h": 0.06, "y": 0, "color": "#ded5c4", "opacity": 1}, {"name": "Piso \u00c1rea de servi\u00e7o", "x": 0, "z": 0, "w": 1.6, "d": 4.6, "h": 0.06, "y": 0, "color": "#d9d2c2", "opacity": 1}, {"name": "Piso Entrada/Corredor", "x": 5.4, "z": 0, "w": 0.8, "d": 7.8, "h": 0.06, "y": 0, "color": "#e7ddcb", "opacity": 1}, {"name": "Piso Quarto 1", "x": 6.2, "z": 5.3, "w": 2.5, "d": 2.5, "h": 0.06, "y": 0, "color": "#ead9c2", "opacity": 1}, {"name": "Piso Su\u00edte", "x": 8.7, "z": 5.0, "w": 2.3, "d": 2.8, "h": 0.06, "y": 0, "color": "#e8d3bd", "opacity": 1}, {"name": "Piso Banheiro su\u00edte", "x": 9.4, "z": 3.4, "w": 1.6, "d": 1.6, "h": 0.06, "y": 0, "color": "#d7e0dd", "opacity": 1}, {"name": "Piso Quarto 2", "x": 6.2, "z": 3.4, "w": 3.2, "d": 1.9, "h": 0.06, "y": 0, "color": "#ead9c2", "opacity": 1}, {"name": "Piso Quarto 3", "x": 6.2, "z": 0, "w": 2.6, "d": 3.4, "h": 0.06, "y": 0, "color": "#ead9c2", "opacity": 1}, {"name": "Piso Banheiro social", "x": 8.8, "z": 1.6, "w": 2.2, "d": 1.8, "h": 0.06, "y": 0, "color": "#d7e0dd", "opacity": 1}, {"name": "Piso Hall", "x": 8.8, "z": 0, "w": 2.2, "d": 1.6, "h": 0.06, "y": 0, "color": "#e7ddcb", "opacity": 1}, {"name": "Parede norte", "x": 0, "z": 7.68, "w": 11, "d": 0.12, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Parede sul", "x": 0, "z": 0, "w": 11, "d": 0.12, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Parede oeste varanda/servi\u00e7o", "x": 0, "z": 0, "w": 0.12, "d": 7.8, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Parede leste", "x": 10.88, "z": 0, "w": 0.12, "d": 7.8, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria varanda/sala (vidro)", "x": 1.54, "z": 4.6, "w": 0.08, "d": 3.2, "h": 2.2, "y": 0, "color": "#bcd6dd", "opacity": 1}, {"name": "Divis\u00f3ria sala/cozinha", "x": 1.6, "z": 3.74, "w": 1.2, "d": 0.12, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria sala/cozinha 2", "x": 4.4, "z": 3.74, "w": 1.0, "d": 0.12, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria servi\u00e7o/cozinha", "x": 1.54, "z": 0, "w": 0.08, "d": 1.2, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria cozinha/corredor", "x": 5.34, "z": 0, "w": 0.12, "d": 7.8, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria corredor/quartos norte", "x": 6.14, "z": 5.3, "w": 0.12, "d": 2.5, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria corredor/quarto2", "x": 6.14, "z": 3.4, "w": 0.12, "d": 1.9, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria corredor/quarto3", "x": 6.14, "z": 0, "w": 0.12, "d": 3.4, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria quarto1/su\u00edte", "x": 8.64, "z": 5.3, "w": 0.12, "d": 2.5, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria quartos norte/quarto2", "x": 6.2, "z": 5.24, "w": 2.5, "d": 0.12, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria su\u00edte/banheiro su\u00edte", "x": 8.7, "z": 4.94, "w": 2.3, "d": 0.12, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria quarto2/banheiro su\u00edte", "x": 9.34, "z": 3.4, "w": 0.12, "d": 1.6, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria quarto2/quarto3-banheiro", "x": 6.2, "z": 3.34, "w": 4.8, "d": 0.12, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria quarto3/banheiro social", "x": 8.74, "z": 1.6, "w": 0.12, "d": 1.8, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Divis\u00f3ria banheiro social/hall", "x": 8.8, "z": 1.54, "w": 2.2, "d": 0.12, "h": 1.35, "y": 0, "color": "#f2ead9", "opacity": 1}, {"name": "Painel espelhado da sala", "x": 5.22, "z": 5.0, "w": 0.06, "d": 2.2, "h": 2.1, "y": 0.1, "color": "#c7dde3", "opacity": 1}, {"name": "Guarda-corpo vidro varanda", "x": 0.02, "z": 4.6, "w": 0.05, "d": 3.2, "h": 1.05, "y": 0, "color": "#a9c8cf", "opacity": 0.55}, {"name": "Rede de prote\u00e7\u00e3o preta varanda", "x": 0.0, "z": 4.6, "w": 0.03, "d": 3.2, "h": 2.5, "y": 0, "color": "#222222", "opacity": 0.28}, {"name": "Rede de prote\u00e7\u00e3o norte", "x": 0, "z": 7.76, "w": 1.6, "d": 0.03, "h": 2.5, "y": 0, "color": "#222222", "opacity": 0.28}, {"name": "Balc\u00e3o passa-prato granito escuro", "x": 2.8, "z": 3.62, "w": 1.6, "d": 0.36, "h": 0.08, "y": 1.02, "color": "#2b2b2e", "opacity": 1}, {"name": "Base balc\u00e3o azulejo claro", "x": 2.85, "z": 3.68, "w": 1.5, "d": 0.24, "h": 1.02, "y": 0, "color": "#e8e2d4", "opacity": 1}, {"name": "Arm\u00e1rios inferiores brancos cozinha", "x": 1.8, "z": 1.25, "w": 3.4, "d": 0.55, "h": 0.86, "y": 0, "color": "#f7f5ef", "opacity": 1}, {"name": "Bancada granito escuro cozinha", "x": 1.75, "z": 1.22, "w": 3.5, "d": 0.62, "h": 0.07, "y": 0.86, "color": "#2b2b2e", "opacity": 1}, {"name": "Arm\u00e1rios superiores brancos cozinha", "x": 1.9, "z": 1.28, "w": 3.0, "d": 0.35, "h": 0.85, "y": 1.55, "color": "#f7f5ef", "opacity": 1}, {"name": "Cuba pia cozinha", "x": 3.4, "z": 1.32, "w": 0.7, "d": 0.42, "h": 0.05, "y": 0.94, "color": "#9aa3a6", "opacity": 1}, {"name": "Torneira alta cromada", "x": 3.68, "z": 1.28, "w": 0.06, "d": 0.06, "h": 0.42, "y": 0.95, "color": "#c0c6c9", "opacity": 1}, {"name": "Azulejo branco parede cozinha", "x": 1.7, "z": 1.18, "w": 3.6, "d": 0.05, "h": 1.5, "y": 0.9, "color": "#fbfaf6", "opacity": 1}, {"name": "Tanque \u00e1rea de servi\u00e7o", "x": 0.18, "z": 0.25, "w": 1.1, "d": 0.55, "h": 0.85, "y": 0, "color": "#f4f1e8", "opacity": 1}, {"name": "Janela \u00e1rea de servi\u00e7o", "x": 0.02, "z": 0.2, "w": 0.05, "d": 1.2, "h": 1.2, "y": 1.1, "color": "#bcd6dd", "opacity": 0.7}, {"name": "Porta madeira mel 1", "x": 5.42, "z": 6.4, "w": 0.05, "d": 0.8, "h": 2.05, "y": 0, "color": "#b5793c", "opacity": 1}, {"name": "Porta madeira mel 2", "x": 5.42, "z": 4.4, "w": 0.05, "d": 0.8, "h": 2.05, "y": 0, "color": "#b5793c", "opacity": 1}, {"name": "Porta madeira mel 3", "x": 5.42, "z": 2.2, "w": 0.05, "d": 0.8, "h": 2.05, "y": 0, "color": "#b5793c", "opacity": 1}, {"name": "Porta madeira mel 4", "x": 9.7, "z": 4.98, "w": 0.8, "d": 0.05, "h": 2.05, "y": 0, "color": "#b5793c", "opacity": 1}, {"name": "Porta madeira mel 5", "x": 8.9, "z": 3.4, "w": 0.8, "d": 0.05, "h": 2.05, "y": 0, "color": "#b5793c", "opacity": 1}, {"name": "Quadro el\u00e9trico corredor", "x": 5.48, "z": 5.6, "w": 0.05, "d": 0.45, "h": 0.6, "y": 1.3, "color": "#eeeeee", "opacity": 1}, {"name": "Janela quarto 1 persiana branca", "x": 6.5, "z": 7.72, "w": 1.4, "d": 0.06, "h": 1.4, "y": 0.9, "color": "#ffffff", "opacity": 0.85}, {"name": "Janela su\u00edte cortina avermelhada", "x": 9.1, "z": 7.72, "w": 1.5, "d": 0.06, "h": 1.5, "y": 0.85, "color": "#b4655a", "opacity": 0.75}, {"name": "Painel ripado bege (poss\u00edvel guarda-roupa)", "x": 10.55, "z": 5.3, "w": 0.28, "d": 2.2, "h": 2.2, "y": 0, "color": "#d9c3a3", "opacity": 1}, {"name": "Janela quarto 2", "x": 7.0, "z": 5.28, "w": 1.4, "d": 0.06, "h": 1.3, "y": 0.95, "color": "#cfe3e8", "opacity": 0.8}, {"name": "Janela quarto 3 cortina transl\u00facida", "x": 6.7, "z": 0.04, "w": 1.3, "d": 0.06, "h": 1.4, "y": 0.9, "color": "#c98a7d", "opacity": 0.7}, {"name": "Banheiro su\u00edte box vidro fundo", "x": 9.5, "z": 3.5, "w": 1.3, "d": 0.05, "h": 2.0, "y": 0, "color": "#bcd6dd", "opacity": 0.45}, {"name": "Banheiro su\u00edte box vidro lateral", "x": 9.5, "z": 3.5, "w": 0.05, "d": 0.9, "h": 2.0, "y": 0, "color": "#bcd6dd", "opacity": 0.45}, {"name": "Banheiro su\u00edte chuveiro el\u00e9trico branco", "x": 9.65, "z": 3.58, "w": 0.28, "d": 0.18, "h": 0.35, "y": 1.95, "color": "#ffffff", "opacity": 1}, {"name": "Banheiro su\u00edte bancada granito bege", "x": 10.35, "z": 4.45, "w": 0.75, "d": 0.45, "h": 0.08, "y": 0.82, "color": "#c9a87c", "opacity": 1}, {"name": "Banheiro su\u00edte arm\u00e1rio espelhado", "x": 10.4, "z": 4.88, "w": 0.65, "d": 0.05, "h": 0.8, "y": 1.25, "color": "#c7dde3", "opacity": 1}, {"name": "Banheiro su\u00edte vaso sanit\u00e1rio", "x": 9.6, "z": 4.5, "w": 0.42, "d": 0.6, "h": 0.42, "y": 0, "color": "#ffffff", "opacity": 1}, {"name": "Banheiro social box vidro fundo", "x": 8.95, "z": 1.75, "w": 1.3, "d": 0.05, "h": 2.0, "y": 0, "color": "#bcd6dd", "opacity": 0.45}, {"name": "Banheiro social box vidro lateral", "x": 8.95, "z": 1.75, "w": 0.05, "d": 0.9, "h": 2.0, "y": 0, "color": "#bcd6dd", "opacity": 0.45}, {"name": "Banheiro social chuveiro el\u00e9trico branco", "x": 9.1, "z": 1.83, "w": 0.28, "d": 0.18, "h": 0.35, "y": 1.95, "color": "#ffffff", "opacity": 1}, {"name": "Banheiro social bancada granito bege", "x": 9.799999999999999, "z": 2.7, "w": 0.75, "d": 0.45, "h": 0.08, "y": 0.82, "color": "#c9a87c", "opacity": 1}, {"name": "Banheiro social arm\u00e1rio espelhado", "x": 9.85, "z": 3.13, "w": 0.65, "d": 0.05, "h": 0.8, "y": 1.25, "color": "#c7dde3", "opacity": 1}, {"name": "Banheiro social vaso sanit\u00e1rio", "x": 9.049999999999999, "z": 2.75, "w": 0.42, "d": 0.6, "h": 0.42, "y": 0, "color": "#ffffff", "opacity": 1}]; const labels=[["Varanda", 0.8, 6.199999999999999], ["Sala de estar/jantar", 3.5, 5.8], ["Cozinha", 3.5, 2.5], ["\u00c1rea de servi\u00e7o", 0.8, 2.3], ["Entrada/Corredor", 5.800000000000001, 3.9], ["Quarto 1", 7.45, 6.55], ["Su\u00edte", 9.85, 6.4], ["Banheiro su\u00edte", 10.200000000000001, 4.2], ["Quarto 2", 7.800000000000001, 4.35], ["Quarto 3", 7.5, 1.7], ["Banheiro social", 9.9, 2.5], ["Hall", 9.9, 0.8]];
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87b5c9);
-const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,200);
-const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight); renderer.shadowMap.enabled=true; document.body.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(5.5,0,3.9); controls.maxPolarAngle=Math.PI/2.05;
-scene.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,1.15));
-const sun=new THREE.DirectionalLight(0xffffff,1.6); sun.position.set(-6,14,10); sun.castShadow=true; scene.add(sun);
-for(const b of boxes){const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.d),new THREE.MeshStandardMaterial({color:b.color,transparent:b.opacity<1,opacity:b.opacity,roughness:.85}));m.position.set(b.x+b.w/2,b.y+b.h/2,b.z+b.d/2);m.castShadow=true;m.receiveShadow=true;m.name=b.name;scene.add(m);}
-function label(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');g.fillStyle='rgba(0,0,0,.55)';g.roundRect(6,14,500,68,18);g.fill();g.fillStyle='#fff';g.font='bold 34px system-ui';g.textAlign='center';g.fillText(text,256,60);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));s.scale.set(1.9,.36,1);s.position.set(x,1.75,z);scene.add(s);}
-for(const [t,x,z] of labels) label(t,x,z);
-function view(x,y,z){camera.position.set(x,y,z);controls.target.set(5.5,0,3.9);controls.update();}
-view(-4,11,15);
-document.getElementById('top').onclick=()=>view(5.5,17,4.0);
-document.getElementById('iso').onclick=()=>view(-4,11,15);
-document.getElementById('walk').onclick=()=>view(1.2,2.2,12.5);
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xbcd3df); scene.fog=new THREE.Fog(0xbcd3df,35,90);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.05,200);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+document.body.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.02;
+scene.add(new THREE.HemisphereLight(0xfff6e8,0x7a6a55,1.05));
+const sun=new THREE.DirectionalLight(0xfff1d6,2.4); sun.position.set(-12,16,8); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-16;sun.shadow.camera.right=16;sun.shadow.camera.top=16;sun.shadow.camera.bottom=-16; scene.add(sun);
+const fill=new THREE.PointLight(0xffe8c4,18,22); fill.position.set(5.5,2.5,3.9); scene.add(fill);
+
+// ---------- procedural textures (like the video finishes) ----------
+function canvasTex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const porcelain=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#e9e2d4';g.fillRect(0,0,w,h);
+ for(let i=0;i<2600;i++){g.fillStyle=`rgba(${150+Math.random()*70|0},${140+Math.random()*60|0},${120+Math.random()*50|0},.10)`;g.fillRect(Math.random()*w,Math.random()*h,2,2);}
+ g.strokeStyle='#c9bda6';g.lineWidth=3;g.strokeRect(0,0,w,h);g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,h);g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();},6,5);
+const granite=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#232326';g.fillRect(0,0,w,h);
+ for(let i=0;i<5200;i++){const v=90+Math.random()*150|0;g.fillStyle=`rgba(${v},${v},${v+8},.8)`;g.fillRect(Math.random()*w,Math.random()*h,1.6,1.6);}},2,1);
+const beigeGranite=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#c8a67e';g.fillRect(0,0,w,h);
+ for(let i=0;i<4200;i++){g.fillStyle=`rgba(${120+Math.random()*110|0},${90+Math.random()*80|0},${55+Math.random()*55|0},.75)`;g.fillRect(Math.random()*w,Math.random()*h,1.6,1.6);}},2,1);
+const tileWall=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#f6f3ec';g.fillRect(0,0,w,h);g.strokeStyle='#d8d2c4';g.lineWidth=2;
+ for(let y=0;y<=h;y+=42){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+ for(let r=0;r<7;r++)for(let x=(r%2)*42;x<=w;x+=84){g.beginPath();g.moveTo(x,r*42);g.lineTo(x,r*42+42);g.stroke();}},4,2);
+const wood=canvasTex(256,512,(g,w,h)=>{g.fillStyle='#b5793c';g.fillRect(0,0,w,h);
+ for(let i=0;i<90;i++){g.strokeStyle=`rgba(${110+Math.random()*70|0},${65+Math.random()*45|0},25,${.16+Math.random()*.25})`;g.lineWidth=1+Math.random()*3;
+  g.beginPath();const x=Math.random()*w;g.moveTo(x,0);g.bezierCurveTo(x+9,h*.33,x-9,h*.66,x+5,h);g.stroke();}},1,1);
+const city=canvasTex(1024,384,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#a9c9dc');gr.addColorStop(.72,'#e8dfca');gr.addColorStop(1,'#cbb99d');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<46;i++){const bw=28+Math.random()*70,bh=70+Math.random()*230,x=Math.random()*w,y=h-bh;
+  g.fillStyle=`rgba(${205+Math.random()*35|0},${200+Math.random()*30|0},${185+Math.random()*30|0},.96)`;g.fillRect(x,y,bw,bh);
+  g.fillStyle='rgba(70,95,115,.75)';for(let r=0;r<bh/17;r++)for(let c=0;c<bw/15;c++)if(Math.random()>.35)g.fillRect(x+5+c*15,y+7+r*17,8,10);}},1,1);
+
+const M={
+ wall:new THREE.MeshStandardMaterial({color:0xf3ecdd,roughness:.94}),
+ wallWarm:new THREE.MeshStandardMaterial({color:0xefe3d0,roughness:.94}),
+ ceil:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.96}),
+ floor:new THREE.MeshStandardMaterial({map:porcelain,roughness:.32,metalness:.04}),
+ granite:new THREE.MeshStandardMaterial({map:granite,roughness:.22,metalness:.08}),
+ beige:new THREE.MeshStandardMaterial({map:beigeGranite,roughness:.28}),
+ tile:new THREE.MeshStandardMaterial({map:tileWall,roughness:.38}),
+ white:new THREE.MeshStandardMaterial({color:0xfaf8f2,roughness:.5}),
+ cabinet:new THREE.MeshStandardMaterial({color:0xf7f4ec,roughness:.42}),
+ wood:new THREE.MeshStandardMaterial({map:wood,roughness:.58}),
+ chrome:new THREE.MeshStandardMaterial({color:0xd7dde2,roughness:.18,metalness:.9}),
+ mirror:new THREE.MeshStandardMaterial({color:0xcfe0e6,roughness:.05,metalness:.85}),
+ glass:new THREE.MeshPhysicalMaterial({color:0xcfe4ea,transparent:true,opacity:.32,roughness:.06,metalness:.1,side:THREE.DoubleSide}),
+ dark:new THREE.MeshStandardMaterial({color:0x2b2f36,roughness:.55,metalness:.35}),
+ slat:new THREE.MeshStandardMaterial({color:0xd9c3a3,roughness:.7}),
+ curtain:new THREE.MeshStandardMaterial({color:0xb4655a,transparent:true,opacity:.72,roughness:.9,side:THREE.DoubleSide}),
+};
+const root=new THREE.Group(); scene.add(root);
+function box(x,y,z,w,h,d,mat,parent=root){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x+w/2,y+h/2,z+d/2);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+function cyl(x,y,z,r,h,mat,parent=root){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),mat);
+ m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+
+// floor + ceiling (ceiling hidden in dollhouse view)
+const floor=box(0,-.06,0,11,.06,7.8,M.floor); floor.castShadow=false;
+const ceiling=box(0,2.72,0,11,.08,7.8,M.ceil); ceiling.castShadow=false;
+// skirting
+function skirt(x,z,w,d){box(x,0,z,w,.09,d,M.white);}
+skirt(0,7.68,11,.03);skirt(0,.09,11,.03);
+
+// walls with door/window gaps: segments [x,z,w,d]
+const walls=[];
+function wall(x,z,w,d,h=2.72,mat=M.wall){const m=box(x,0,z,w,h,d,mat);walls.push(m);return m;}
+// perimeter (balcony west is glass+net, built below)
+wall(0,7.68,11,.12); wall(0,0,11,.12); wall(10.88,0,.12,7.8); wall(0,0,.12,4.6);
+// sala/cozinha partial + pass-through opening
+wall(1.6,3.74,1.15,.12); wall(4.45,3.74,.95,.12); wall(2.75,3.74,1.7,.12,.92); wall(2.75,4.55,0,0); // lintel handled below
+box(2.75,2.18,3.74,1.7,.54,.12,M.wall);
+// cozinha/corredor with door gap z 2.4-3.2
+wall(5.34,0,.12,2.4); wall(5.34,3.2,.12,4.6); box(5.34,2.08,2.4,.12,.64,.8,M.wall);
+// corredor/quartos with door gaps
+wall(6.14,5.3,.12,.65); wall(6.14,6.75,.12,1.05); box(6.14,2.08,5.95,.12,.64,.8,M.wall);
+wall(6.14,3.4,.12,.45); wall(6.14,4.65,.12,.65); box(6.14,2.08,3.85,.12,.64,.8,M.wall);
+wall(6.14,0,.12,1.15); wall(6.14,1.95,.12,1.45); box(6.14,2.08,1.15,.12,.64,.8,M.wall);
+// internal divisions
+wall(8.64,5.3,.12,2.5); wall(6.2,5.24,2.5,.12); wall(8.7,4.94,1.35,.12); wall(9.85,4.94,1.15,.12); box(10.05,2.08,4.94,.8,.64,.12,M.wall);
+wall(9.34,3.4,.12,1.6); wall(6.2,3.34,4.8,.12); wall(8.74,1.6,.12,1.8); wall(8.8,1.54,2.2,.12);
+
+// mirrored panel in living room (video)
+box(5.2,.08,4.95,.05,2.3,2.3,M.mirror);
+for(let i=0;i<4;i++) box(5.18,.08,4.95+i*.58,.02,2.3,.025,M.chrome);
+// sliding glass to balcony
+box(1.55,.04,4.62,.05,2.42,1.52,M.glass); box(1.6,.04,6.18,.05,2.42,1.55,M.glass);
+box(1.53,2.42,4.6,.09,.08,3.18,M.dark); box(1.53,0,4.6,.09,.06,3.18,M.dark); box(1.53,0,6.14,.09,2.5,.07,M.dark);
+cyl(1.5,.95,6.02,.018,.42,M.chrome);
+// balcony: glass railing, dark profile, diamond safety net, city view
+box(.03,0,4.6,.05,1.06,3.2,M.glass); box(0,1.06,4.6,.09,.06,3.2,M.dark);
+box(0,0,7.72,1.6,1.06,.05,M.glass); box(0,1.06,7.7,1.6,.06,.09,M.dark);
+const netMat=new THREE.LineBasicMaterial({color:0x1c1c1c,transparent:true,opacity:.55});
+function net(w,h){const pts=[];for(let x=-h;x<w;x+=.18){pts.push(new THREE.Vector3(x,0,0),new THREE.Vector3(x+h,h,0));pts.push(new THREE.Vector3(x+h,0,0),new THREE.Vector3(x,h,0));}
+ const g=new THREE.BufferGeometry().setFromPoints(pts);return new THREE.LineSegments(g,netMat);}
+const n1=net(3.2,2.72);n1.rotation.y=Math.PI/2;n1.position.set(.02,0,7.8);root.add(n1);
+const n2=net(1.6,2.72);n2.position.set(0,0,7.76);root.add(n2);
+const backdrop=new THREE.Mesh(new THREE.PlaneGeometry(46,13),new THREE.MeshBasicMaterial({map:city}));
+backdrop.position.set(-15,3.4,4);backdrop.rotation.y=Math.PI/2;scene.add(backdrop);
+const backdrop2=backdrop.clone();backdrop2.position.set(5,3.4,19);backdrop2.rotation.y=Math.PI;scene.add(backdrop2);
+
+// kitchen: white modular cabinets, dark granite, sink, tall faucet, pass-through
+box(2.72,.92,3.6,1.76,.07,.42,M.granite); box(2.8,0,3.7,1.6,.92,.2,M.tile);
+box(1.78,0,1.24,3.42,.86,.56,M.cabinet); box(1.72,.86,1.2,3.54,.07,.64,M.granite);
+box(1.9,1.58,1.26,3.0,.82,.36,M.cabinet);
+for(let i=0;i<5;i++){box(1.84+i*.68,.06,1.79,.6,.74,.025,M.white);box(2.02+i*.68,.68,1.82,.26,.025,.025,M.chrome);}
+for(let i=0;i<4;i++){box(1.96+i*.74,1.64,1.61,.66,.7,.025,M.white);box(2.14+i*.74,1.7,1.64,.28,.025,.025,M.chrome);}
+box(1.7,.93,1.14,3.6,.66,.05,M.tile);
+box(3.36,.9,1.34,.72,.045,.4,M.chrome); // sink basin rim
+const faucet=new THREE.Mesh(new THREE.TorusGeometry(.19,.022,12,28,Math.PI),M.chrome);
+faucet.position.set(3.72,.98,1.38);faucet.rotation.y=Math.PI/2;faucet.castShadow=true;root.add(faucet);
+cyl(3.72,.93,1.19,.025,.24,M.chrome); cyl(3.72,1.12,1.57,.018,.14,M.chrome);
+// laundry: tank, tiled wall, big window
+box(.16,0,.22,1.12,.82,.56,M.white); box(.24,.82,.3,.96,.06,.4,M.beige);
+box(.03,.9,.18,.05,1.45,1.35,M.tile);
+box(.02,1.08,1.75,.05,1.25,1.5,M.glass); box(0,2.3,1.72,.08,.07,1.56,M.dark); box(0,1.02,1.72,.08,.07,1.56,M.dark);
+cyl(.42,.25,2.7,.035,.5,M.chrome); cyl(.42,.25,3.0,.035,.5,M.chrome);
+
+// honey-wood doors, ajar like the tour, with handles
+function door(x,z,rotY){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotY;root.add(g);
+ const slab=box(0,0,0,.8,2.06,.045,M.wood,g);
+ box(.07,.18,.05,.66,.72,.012,M.wood,g);box(.07,1.12,.05,.66,.72,.012,M.wood,g);
+ const h=cyl(.7,.98,.09,.016,.16,M.chrome,g);h.rotation.x=Math.PI/2;return g;}
+door(6.2,5.95,-.7);door(6.2,3.85,.65);door(6.2,1.15,-.6);door(10.05,5.0,2.5);door(5.4,2.4,1.15);
+// electrical panel in corridor
+box(6.08,1.28,4.95,.04,.62,.46,M.white);
+
+// windows, blinds, curtains, slatted wardrobe panel
+function windowUnit(x,z,w,mat,rotY=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotY;root.add(g);
+ box(-w/2,.92,0,w,1.42,.05,mat,g);box(-w/2-.04,2.32,-.02,w+.08,.07,.09,M.dark,g);box(-w/2-.04,.86,-.02,w+.08,.07,.09,M.dark,g);
+ box(-.025,.92,-.01,.05,1.42,.07,M.dark,g);return g;}
+windowUnit(7.25,7.66,1.45,M.white); // blinds quarto 1
+for(let i=0;i<13;i++) box(6.56,.98+i*.105,7.62,1.38,.035,.02,M.white);
+windowUnit(9.85,7.66,1.5,M.curtain); // suíte reddish sheer
+windowUnit(7.55,.14,1.35,M.curtain);
+windowUnit(9.9,.14,1.3,M.glass);
+box(10.52,0,5.35,.3,2.35,2.25,M.slat);
+for(let i=0;i<16;i++) box(10.5,0,5.42+i*.135,.035,2.35,.055,M.wood);
+
+// bathrooms: glass box, electric shower, beige granite, mirrored cabinet, toilet
+function bathroom(x,z){
+ box(x,0,z,1.28,2.05,.04,M.glass);box(x,0,z,.04,2.05,.92,M.glass);
+ box(x,2.02,z,1.3,.05,.06,M.chrome);box(x,2.02,z,.06,.05,.95,M.chrome);
+ box(x+.14,1.92,z+.1,.3,.34,.2,M.white);cyl(x+.29,1.68,z+.28,.11,.05,M.white);
+ box(x+.82,.8,z+.92,.78,.08,.48,M.beige);box(x+.86,0,z+.96,.7,.8,.4,M.cabinet);
+ const basin=cyl(x+1.2,.88,z+1.16,.19,.1,M.white);basin.scale.z=.78;
+ cyl(x+1.2,.9,z+1.34,.02,.26,M.chrome);
+ box(x+.88,1.24,z+1.36,.66,.82,.05,M.mirror);
+ box(x+.08,.38,z+.98,.44,.1,.62,M.white);box(x+.12,0,z+1.22,.36,.4,.3,M.white);
+ const bowl=cyl(x+.3,.06,z+1.02,.2,.36,M.white);bowl.scale.z=1.25;
+ box(x,0,z,1.6,.02,1.5,M.tile).castShadow=false;
+}
+bathroom(9.48,3.48); bathroom(8.92,1.72);
+
+// ceiling lights (warm discs)
+for(const [x,z] of [[3.5,5.8],[3.5,2.4],[.8,2.2],[5.8,3.9],[7.4,6.4],[9.8,6.3],[7.7,4.3],[7.5,1.7],[9.9,2.5]]){
+ const d=cyl(x,2.66,z,.14,.035,new THREE.MeshStandardMaterial({color:0xfff3da,emissive:0xffdfae,emissiveIntensity:1.4}));d.castShadow=false;}
+
+// ---------- tour like the video ----------
+const roomEl=document.getElementById('room');
+const stops=[
+ {name:'Sala de estar / jantar',pos:[4.9,1.62,7.15],look:[1.4,1.25,5.2]},
+ {name:'Varanda com rede de proteção',pos:[2.15,1.6,6.15],look:[-4,1.35,6.0]},
+ {name:'Cozinha · modulados e granito escuro',pos:[4.75,1.62,3.35],look:[2.2,1.05,1.45]},
+ {name:'Área de serviço',pos:[2.35,1.6,2.15],look:[.35,1.05,1.15]},
+ {name:'Corredor · portas em madeira mel',pos:[5.78,1.62,.65],look:[5.85,1.35,6.4]},
+ {name:'Quarto 1 · persiana branca',pos:[6.65,1.6,5.75],look:[7.6,1.2,7.6]},
+ {name:'Suíte · cortina e painel ripado',pos:[9.0,1.6,5.55],look:[10.3,1.25,7.2]},
+ {name:'Banheiro · box de vidro e granito bege',pos:[9.65,1.6,4.75],look:[10.35,.95,3.85]},
+ {name:'Quarto 2',pos:[6.65,1.6,4.15],look:[8.6,1.15,4.25]},
+ {name:'Quarto 3',pos:[6.65,1.6,1.55],look:[8.2,1.15,.45]},
+ {name:'Sala · painel espelhado',pos:[2.15,1.62,5.0],look:[5.25,1.3,6.0]},
+];
+let mode='tour',seg=0,t0=performance.now(),playing=false;
+const SEG=3400;
+function setCam(pos,look){camera.position.set(...pos);controls.target.set(...look);camera.lookAt(...look);}
+setCam(stops[0].pos,stops[0].look); controls.enabled=false;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function tick(now){
+ requestAnimationFrame(tick);
+ if(playing&&mode==='tour'){
+  let t=(now-t0)/SEG;
+  if(t>=1){seg=(seg+1)%stops.length;t0=now;t=0;roomEl.textContent=stops[seg].name;}
+  const a=stops[seg],b=stops[(seg+1)%stops.length],e=ease(Math.min(1,t));
+  const pos=a.pos.map((v,i)=>v+(b.pos[i]-v)*e),look=a.look.map((v,i)=>v+(b.look[i]-v)*e);
+  setCam(pos,look);
+ } else if(mode!=='tour'){controls.update();}
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(tick);
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{mode='tour';ceiling.visible=true;controls.enabled=false;playing=!playing;t0=performance.now();
+ playBtn.textContent=playing?'⏸ Pausar o tour':'▶ Fazer o tour do vídeo';};
+document.getElementById('doll').onclick=()=>{playing=false;playBtn.textContent='▶ Fazer o tour do vídeo';mode='doll';ceiling.visible=false;controls.enabled=true;
+ camera.position.set(-3.5,12.5,14.5);controls.target.set(5.5,0,3.9);roomEl.textContent='Vista de cima · planta estimada 86 m²';};
+document.getElementById('free').onclick=()=>{playing=false;playBtn.textContent='▶ Fazer o tour do vídeo';mode='free';ceiling.visible=true;controls.enabled=true;
+ camera.position.set(4.9,1.62,7.15);controls.target.set(2.2,1.25,5.2);roomEl.textContent='Explorar livre';};
+// drag to look around during tour pause / free look
+let drag=null;
+renderer.domElement.addEventListener('pointerdown',e=>{if(mode==='tour'&&!playing)drag={x:e.clientX,y:e.clientY};});
+addEventListener('pointerup',()=>drag=null);
+addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)*.004,dy=(e.clientY-drag.y)*.003;drag={x:e.clientX,y:e.clientY};
+ const dir=new THREE.Vector3();camera.getWorldDirection(dir);
+ dir.applyAxisAngle(new THREE.Vector3(0,1,0),-dx);
+ const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0)).normalize();
+ dir.applyAxisAngle(right,-dy);camera.lookAt(camera.position.clone().add(dir));});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-renderer.setAnimationLoop(()=>renderer.render(scene,camera));
 </script></body></html>
