@@ -313,3 +313,36 @@ h1,h2,.price,.d-price{font-family:"Cormorant Garamond",Georgia,serif;font-weight
   .d-img{max-width:1180px}
   .top{top:84px}
 }
+
+/* ===== escala Full HD: botões e textos maiores ===== */
+.btn{min-height:52px;padding:14px 28px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.chip{padding:12px 22px;font-size:15px}
+.seg button{padding:14px 28px;font-size:16px}
+.search input{font-size:17px;padding:14px 6px}
+.hero-search{padding:12px}
+.hero-search label{padding:10px 22px}
+.hero-search label span{font-size:11px}
+.hero-search select,.hero-search input{font-size:19px;padding:6px 0}
+.hero-search .btn{min-height:64px;padding:0 48px;font-size:18px}
+.sl-3d{font-size:15px;padding:9px 18px}
+.sl-tag{font-size:13px;padding:7px 12px}
+.fav{width:48px;height:48px}
+.feat-cta .btn{flex:1}
+.qk{padding:26px;font-size:17px}
+.qk b{font-size:19px}
+@media (min-width:900px){
+  body{font-size:17px}
+  .tabbar{height:76px}
+  .tabbar a{font-size:16px;padding:16px 26px}
+  .screen,.screen.home,.detail{padding-top:76px}
+  .h-brand{top:76px}
+  .hero{min-height:calc(100dvh - 76px)}
+  .hero h1{font-size:96px}
+  .hero p{font-size:23px}
+  .card h3,.feat h3{font-size:20px}
+  .price{font-size:30px}
+  .meta{font-size:15px}
+  .top{width:560px;padding:22px}
+  .peek{width:560px}
+  .sec-h h2{font-size:40px}
+}
