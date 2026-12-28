@@ -402,6 +402,7 @@ function renderDetail(id){
     <div><h3 style="margin-bottom:4px">Sobre o imóvel</h3><p style="margin:0;color:var(--soft)">${esc(x.d)}</p>${x.end ? `<p class="meta" style="margin:8px 0 0">Endereço: <b>${esc(x.end)}</b>, ${esc(x.b)}</p>` : ''}</div>
     ${x.lazer ? `<div><h3 style="margin-bottom:8px">Lazer do condomínio</h3><div class="chips-lz">${x.lazer.map(l => `<span>${esc(l)}</span>`).join('')}</div></div>` : ''}
     ${x.ig ? `<a class="btn ghost" href="${x.ig}" target="_blank" rel="noopener">Ver vídeo no Instagram</a>` : ''}
+    ${x.modelo ? `<a class="btn" href="${x.modelo}" target="_blank" rel="noopener">Ver modelo 3D do apartamento</a>` : ''}
     <div><h3 style="margin-bottom:6px">Localização aproximada · ${esc(x.b)}</h3><div class="minimap"><iframe title="Mapa do Google: ${esc(x.b)}" src="https://maps.google.com/maps?q=${x.lat.toFixed(5)},${x.lng.toFixed(5)}&z=16&hl=pt-BR&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       <a class="btn ghost" style="margin-top:8px" href="https://www.google.com/maps/search/?api=1&query=${x.lat.toFixed(5)},${x.lng.toFixed(5)}" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
     <form class="form" id="visita"><h3>Agendar visita</h3><div class="row2"><label>Nome<input id="vNome" required autocomplete="name"></label><label>WhatsApp<input id="vTel" type="tel" required autocomplete="tel"></label></div><button class="btn ghost" type="submit">Pedir visita</button><div class="ok" id="vOk" hidden></div></form>
