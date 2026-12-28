@@ -143,7 +143,7 @@ function slider(x){
   return `<div class="slider" data-slider data-n="${ks.length}"><div class="slides">${ks.map(k => `<div class="slide">${photo(x, k)}<span class="slbl">${esc(lbl[k])}</span></div>`).join('')}</div>
     <button class="sl-nav prev" type="button" data-sl="-1" aria-label="Foto anterior"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="sl-nav next" type="button" data-sl="1" aria-label="Próxima foto"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="dots">${ks.map(k => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>${x.fotos ? '<span class="sl-tag real">Fotos reais</span>' : '<span class="sl-tag">Imagem ilustrativa</span>'}</div>`;
+    <div class="dots">${ks.map(k => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div><span class="sl-tags">${x.fotos ? '<span class="sl-tag real">Fotos reais</span>' : '<span class="sl-tag">Imagem ilustrativa</span>'}${x.modelo ? `<a class="sl-3d" href="${x.modelo}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Ver modelo 3D do apartamento">3D</a>` : ''}</span></div>`;
 }
 function initSliders(root){
   root.querySelectorAll('[data-slider]').forEach(s => {

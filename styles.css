@@ -237,3 +237,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 @media (min-width:900px) and (max-width:1120px){
   .feat-list{grid-template-columns:repeat(2,1fr)}
 }
+
+.sl-tags{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;align-items:center;z-index:5}
+.sl-tags .sl-tag{position:static}
+.sl-3d{background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(30,40,80,.35);line-height:1.2}
+.sl-3d:hover{background:var(--blue-d)}
