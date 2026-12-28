@@ -198,3 +198,42 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 .chips-lz span{background:var(--lav);color:var(--blue);font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:999px}
 .slide img,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .sl-tag.real{background:rgba(18,140,75,.85)}
+
+/* ---------- versão desktop ---------- */
+@media (min-width:900px){
+  body{background:var(--soft-bg)}
+  #app{max-width:none;box-shadow:none}
+  #map{inset:0}
+  .top{top:18px;left:22px;right:auto;width:470px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 34px rgba(30,40,80,.16)}
+  .chips{margin:0;padding:0}
+  .peek{left:22px;right:auto;width:470px;bottom:96px;padding:0}
+  .peek-h{padding:0 2px 8px}
+  .carousel{padding:0}
+  .carousel .card{flex-basis:100%}
+  .fab{right:24px;bottom:104px}
+  .screen{bottom:0;padding:30px max(28px,calc((100% - 1180px)/2)) 118px}
+  #scr-lista{top:0;padding-top:226px}
+  .home{padding:26px max(28px,calc((100% - 1180px)/2)) 118px}
+  .hero{padding:38px 40px;border-radius:26px}
+  .hero h1{font-size:42px;max-width:640px}
+  .hero p{font-size:16px;max-width:620px}
+  .hero .row2{max-width:420px}
+  .feat-list{grid-template-columns:repeat(3,1fr);gap:20px}
+  .list{grid-template-columns:repeat(2,1fr);gap:14px}
+  .quick{grid-template-columns:repeat(4,1fr)}
+  .h-contact{max-width:560px}
+  .tabbar{left:50%;right:auto;transform:translateX(-50%);width:660px;bottom:16px;height:66px;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 36px rgba(30,40,80,.18);padding:0 10px}
+  .tabbar a{font-size:12px}
+  .detail{padding-bottom:0}
+  .d-img{max-width:980px;margin:22px auto 0;border-radius:24px;overflow:hidden;max-height:540px}
+  .d-body{max-width:980px;margin:0 auto;padding:24px 4px 0}
+  .d-price{font-size:34px}
+  .d-cta{max-width:980px;margin:18px auto 0;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:12px 16px}
+  .sheet{left:50%;right:auto;transform:translateX(-50%);width:560px;bottom:24px;border-radius:22px;max-height:86%}
+  .toast{left:auto;right:24px;width:390px;top:22px}
+  .card h3{font-size:15px}
+  .card{grid-template-columns:150px minmax(0,1fr)}
+}
+@media (min-width:900px) and (max-width:1120px){
+  .feat-list{grid-template-columns:repeat(2,1fr)}
+}
