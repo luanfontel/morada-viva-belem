@@ -67,7 +67,7 @@ const M={
  cabinet:new THREE.MeshStandardMaterial({color:0xf7f4ec,roughness:.42}),
  wood:new THREE.MeshStandardMaterial({map:wood,roughness:.58}),
  chrome:new THREE.MeshStandardMaterial({color:0xd7dde2,roughness:.18,metalness:.9}),
- mirror:new THREE.MeshStandardMaterial({color:0xcfe0e6,roughness:.05,metalness:.85}),
+ mirror:new THREE.MeshStandardMaterial({color:0xd9e6ea,roughness:.12,metalness:.25}),
  glass:new THREE.MeshPhysicalMaterial({color:0xcfe4ea,transparent:true,opacity:.32,roughness:.06,metalness:.1,side:THREE.DoubleSide}),
  dark:new THREE.MeshStandardMaterial({color:0x2b2f36,roughness:.55,metalness:.35}),
  slat:new THREE.MeshStandardMaterial({color:0xd9c3a3,roughness:.7}),
@@ -185,7 +185,7 @@ const beige=new THREE.MeshStandardMaterial({color:0xe4d6bd,roughness:.9});
 const terra=new THREE.MeshStandardMaterial({color:0x9a6a4e,roughness:.85});
 const greenBand=new THREE.MeshStandardMaterial({color:0x2f4f43,roughness:.8});
 const slabM=new THREE.MeshStandardMaterial({color:0xf5f1e8,roughness:.85});
-const winM=new THREE.MeshStandardMaterial({color:0x39505e,roughness:.15,metalness:.55});
+const winM=new THREE.MeshStandardMaterial({color:0x5d7d8f,roughness:.2,metalness:.25});
 const FH=2.85, GROUND=-15*FH; // apartamento em andar alto; térreo/lazer bem abaixo
 // torre: faces bege (oeste/norte) e marrom/verde (sul/leste), 15 andares abaixo + 3 acima
 ebox(-.18,GROUND,-.35,.18,19*FH,8.5,beige);            // face oeste (sacadas)
@@ -253,7 +253,7 @@ const stops=[
  {name:'Área de serviço',pos:[2.35,1.6,2.15],look:[.35,1.05,1.15],dur:3800},
  {name:'Corredor · portas em madeira mel',pos:[5.78,1.62,.65],look:[5.85,1.35,6.4],dur:4400},
  {name:'Quarto 1 · persiana branca',pos:[6.65,1.6,5.75],look:[7.6,1.2,7.6],dur:4000},
- {name:'Suíte · cortina e painel ripado',pos:[9.0,1.6,5.55],look:[10.3,1.25,7.2],dur:4200},
+ {name:'Suíte · cortina e painel ripado',pos:[8.95,1.6,5.35],look:[10.35,1.2,6.9],dur:4200},
  {name:'Banheiro · box de vidro e granito bege',pos:[9.65,1.6,4.75],look:[10.35,.95,3.85],dur:4000},
  {name:'Quarto 2',pos:[6.65,1.6,4.15],look:[8.6,1.15,4.25],dur:3800},
  {name:'Quarto 3',pos:[6.65,1.6,1.55],look:[8.2,1.15,.45],dur:3800},
