@@ -386,7 +386,7 @@ let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.hidden = 
 
 /* ---------- detalhe ---------- */
 let openId = null, mini = null;
-function waLink(x){ const msg = x ? `Olá! Tenho interesse no imóvel ${x.cod}: ${x.t} (${x.b}), ${brl(x.p)}${x.op === 'aluguel' ? '/mês' : ''}.` : 'Olá! Vim pelo site da Morada Viva.'; return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(msg); }
+function waLink(x){ const msg = x ? `Olá! Tenho interesse no imóvel ${x.cod}: ${x.t} (${x.b}), ${brl(x.p)}${x.op === 'aluguel' ? '/mês' : ''}.` : 'Olá! Vim pelo site da Fênix Imobiliária.'; return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(msg); }
 function renderDetail(id){
   const x = IM[id]; if (!x) return; openId = id; const ven = x.op === 'venda', d = $('#detail');
   const extras = [x.pet && 'Aceita pet', x.mob && 'Mobiliado', x.v && 'Garagem', ven && x.tipo !== 'Terreno' && 'Aceita financiamento'].filter(Boolean);
@@ -442,6 +442,7 @@ $('#scr-inicio').addEventListener('click', e => {
   if (e.target.closest('a,button')) return;
   const f = e.target.closest('.feat'); if (f) location.hash = 'imovel-' + f.dataset.id;
 });
+const hs = $('#heroSearch'); if (hs) hs.addEventListener('submit', e => { e.preventDefault(); S.op = $('#heroOp').value; S.q = $('#heroQ').value; S.quartos = +$('#heroQuartos').value; $('#q').value = S.q; location.hash = 'mapa'; setTimeout(() => renderAll(true), 60); });
 renderHome();
 
 /* ---------- rotas (abas) ---------- */
