@@ -346,3 +346,4 @@ h1,h2,.price,.d-price{font-family:"Cormorant Garamond",Georgia,serif;font-weight
   .peek{width:560px}
   .sec-h h2{font-size:40px}
 }
+@media (min-width:900px){.hero-in{max-width:1120px}.hero-search{flex-wrap:nowrap}.hero-search .btn{white-space:nowrap}}
