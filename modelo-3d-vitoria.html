@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tour 3D — Residencial Vitória</title>
+<title>Residencial Vitória — da fachada ao apartamento</title>
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d2a4a;color:#fff;overflow:hidden}
 #ui{position:fixed;left:18px;top:18px;z-index:10;background:rgba(9,30,54,.82);backdrop-filter:blur(10px);padding:18px 20px;border-radius:6px;max-width:380px;line-height:1.4;border-top:3px solid #e07a1f}
@@ -14,11 +14,11 @@ canvas{display:block}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head>
 <body>
-<div id="ui"><h1>Residencial Vitória</h1><p>Tour interno igual ao percurso do vídeo: sala, varanda com rede, cozinha de modulados brancos e granito escuro, área de serviço, corredor, quartos e banheiro.</p>
-<div id="room">Sala de estar / jantar</div>
-<button class="primary" id="play">▶ Fazer o tour do vídeo</button><button id="doll">Vista de cima</button><button id="free">Explorar livre</button>
-<p>Apartamento vazio, como no vídeo. Planta estimada para os 86 m².</p></div>
-<div id="hint">Arraste para olhar ao redor · role para aproximar</div>
+<div id="ui"><h1>Residencial Vitória</h1><p>Tour guiado: fachada do prédio, entrada pela varanda, cômodo por cômodo e a vista do entorno no final.</p>
+<div id="room">Fachada · Tv. Humaitá, 967</div>
+<button class="primary" id="play">▶ Iniciar o tour guiado</button><button id="restart">↺ Recomeçar</button>
+<p>Você só assiste: a câmera faz o percurso sozinha.</p></div>
+<div id="hint">Tour guiado · sem controles livres</div>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -119,9 +119,6 @@ function net(w,h){const pts=[];for(let x=-h;x<w;x+=.18){pts.push(new THREE.Vecto
  const g=new THREE.BufferGeometry().setFromPoints(pts);return new THREE.LineSegments(g,netMat);}
 const n1=net(3.2,2.72);n1.rotation.y=Math.PI/2;n1.position.set(.02,0,7.8);root.add(n1);
 const n2=net(1.6,2.72);n2.position.set(0,0,7.76);root.add(n2);
-const backdrop=new THREE.Mesh(new THREE.PlaneGeometry(46,13),new THREE.MeshBasicMaterial({map:city}));
-backdrop.position.set(-15,3.4,4);backdrop.rotation.y=Math.PI/2;scene.add(backdrop);
-const backdrop2=backdrop.clone();backdrop2.position.set(5,3.4,19);backdrop2.rotation.y=Math.PI;scene.add(backdrop2);
 
 // kitchen: white modular cabinets, dark granite, sink, tall faucet, pass-through
 box(2.72,.92,3.6,1.76,.07,.42,M.granite); box(2.8,0,3.7,1.6,.92,.2,M.tile);
@@ -180,23 +177,93 @@ bathroom(9.48,3.48); bathroom(8.92,1.72);
 for(const [x,z] of [[3.5,5.8],[3.5,2.4],[.8,2.2],[5.8,3.9],[7.4,6.4],[9.8,6.3],[7.7,4.3],[7.5,1.7],[9.9,2.5]]){
  const d=cyl(x,2.66,z,.14,.035,new THREE.MeshStandardMaterial({color:0xfff3da,emissive:0xffdfae,emissiveIntensity:1.4}));d.castShadow=false;}
 
-// ---------- tour like the video ----------
+
+// ---------- PRÉDIO / FACHADA / ENTORNO (lidos dos 9 posts) ----------
+const ext=new THREE.Group(); scene.add(ext);
+function ebox(x,y,z,w,h,d,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x+w/2,y+h/2,z+d/2);m.castShadow=true;m.receiveShadow=true;ext.add(m);return m;}
+const beige=new THREE.MeshStandardMaterial({color:0xe4d6bd,roughness:.9});
+const terra=new THREE.MeshStandardMaterial({color:0x9a6a4e,roughness:.85});
+const greenBand=new THREE.MeshStandardMaterial({color:0x2f4f43,roughness:.8});
+const slabM=new THREE.MeshStandardMaterial({color:0xf5f1e8,roughness:.85});
+const winM=new THREE.MeshStandardMaterial({color:0x39505e,roughness:.15,metalness:.55});
+const FH=2.85, GROUND=-15*FH; // apartamento em andar alto; térreo/lazer bem abaixo
+// torre: faces bege (oeste/norte) e marrom/verde (sul/leste), 15 andares abaixo + 3 acima
+ebox(-.18,GROUND,-.35,.18,19*FH,8.5,beige);            // face oeste (sacadas)
+ebox(-.18,GROUND,7.95,11.7,19*FH,.18,beige);          // norte
+ebox(-.18,GROUND,-.53,11.7,19*FH,.18,terra);          // sul marrom
+ebox(11.35,GROUND,-.35,.18,19*FH,8.5,terra);          // leste marrom
+ebox(11.35,GROUND,1.2,.2,19*FH,1.1,greenBand); ebox(11.35,GROUND,5.4,.2,19*FH,1.1,greenBand);
+ebox(2.2,GROUND,-.55,1.1,19*FH,.2,greenBand); ebox(7.6,GROUND,-.55,1.1,19*FH,.2,greenBand);
+// sacadas empilhadas na face oeste + janelas laterais, andar por andar
+for(let f=-15;f<4;f++){const y=f*FH; if(f===0) continue;
+ ebox(-1.75,y-.12,4.45,1.6,.14,3.5,slabM);                       // laje da sacada
+ ebox(-1.78,y,4.45,.07,1.02,3.5,M.glass);                        // guarda-corpo vidro
+ ebox(-1.8,y+1.02,4.45,.1,.06,3.5,M.dark);
+ ebox(-1.75,y,4.42,1.6,1.02,.07,M.tile);                         // mureta azulejo branco
+ ebox(-.16,y+.95,1.1,.06,1.25,1.5,winM); ebox(-.16,y+.95,6.35,.06,1.25,1.15,winM);
+ ebox(2.6,y+.95,8.1,1.7,1.25,.06,winM); ebox(7.4,y+.95,8.1,1.7,1.25,.06,winM);
+ ebox(2.6,y+.95,-.58,1.7,1.25,.06,winM); ebox(7.4,y+.95,-.58,1.7,1.25,.06,winM);
+}
+// cobertura: platibanda, casa de máquinas e painéis solares (vista aérea)
+const roofY=4*FH;
+ebox(-.3,roofY,-.5,12,.5,.25,slabM); ebox(-.3,roofY,7.95,12,.5,.25,slabM);
+ebox(3.6,roofY,2.4,3.4,1.7,2.6,slabM);
+for(let i=0;i<6;i++){const pan=ebox(.4+i*1.75,roofY+.25,5.6,1.55,.08,2.0,new THREE.MeshStandardMaterial({color:0x1d2c3d,roughness:.25,metalness:.6}));pan.rotation.x=-.28;}
+// térreo: hall envidraçado, piscina + deck de madeira, pergolado, quadra
+ebox(-.4,GROUND,-.6,12,3.1,.15,M.glass); ebox(-6.5,GROUND,1.2,5.6,.12,5.4,new THREE.MeshStandardMaterial({color:0x8a5a3c,roughness:.8}));
+const pool=ebox(-5.9,GROUND+.12,1.9,4.4,.1,3.6,new THREE.MeshStandardMaterial({color:0x2fb7c9,roughness:.12,metalness:.1}));
+ebox(-6.1,GROUND+.05,1.7,4.8,.08,.25,slabM); ebox(-6.1,GROUND+.05,5.45,4.8,.08,.25,slabM);
+for(let i=0;i<5;i++) ebox(-6.3+i*1.25,GROUND+2.6,-1.6,.14,.14,2.6,new THREE.MeshStandardMaterial({color:0x7fb08a,transparent:true,opacity:.75}));
+ebox(2.5,GROUND,9.6,7,.08,4.4,new THREE.MeshStandardMaterial({color:0x3f8f5b,roughness:.9})); // quadra
+// muro, portaria envidraçada, calçada e rua
+ebox(-14,GROUND,9.8,26,2.6,.35,new THREE.MeshStandardMaterial({color:0xb9bcb8,roughness:.9}));
+ebox(-13.6,GROUND,8.6,3.2,2.9,1.1,winM); ebox(-13.8,GROUND+2.9,8.5,3.6,.18,1.3,M.dark);
+ebox(-16,GROUND-.06,10.2,30,.12,2.2,new THREE.MeshStandardMaterial({color:0xd8d2c6,roughness:.95}));
+ebox(-18,GROUND-.1,12.4,34,.1,7,new THREE.MeshStandardMaterial({color:0x555a60,roughness:.95}));
+for(let i=0;i<7;i++) ebox(-15+i*4.6,GROUND+.01,15.7,2.2,.03,.22,slabM);
+// entorno: telhados baixos, árvores, torres vizinhas e horizonte verde (sem rio)
+const roofCols=[0xb06a4a,0x9a8f82,0xc08a5e,0x8a7a68];
+for(let i=0;i<130;i++){const a=Math.random()*Math.PI*2,r=26+Math.random()*70,x=5+Math.cos(a)*r,z=4+Math.sin(a)*r;
+ if(x>-20&&x<16&&z>-8&&z<22) continue;
+ const h=2.5+Math.random()*4.5;
+ ebox(x,GROUND,z,4+Math.random()*6,h,4+Math.random()*6,new THREE.MeshStandardMaterial({color:0xe8e0d0,roughness:.95}));
+ ebox(x-.2,GROUND+h,z-.2,4.4+Math.random()*6,.5,4.4+Math.random()*6,new THREE.MeshStandardMaterial({color:roofCols[i%4],roughness:.95}));}
+for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,r=20+Math.random()*75,x=5+Math.cos(a)*r,z=4+Math.sin(a)*r;
+ if(x>-18&&x<15&&z>-6&&z<21) continue;
+ const tr=new THREE.Mesh(new THREE.SphereGeometry(1.6+Math.random()*1.8,10,8),new THREE.MeshStandardMaterial({color:i%3?0x4a7d46:0x5d9455,roughness:.95}));
+ tr.position.set(x,GROUND+3.4+Math.random()*2,z);tr.castShadow=true;ext.add(tr);
+ ebox(x-.12,GROUND,z-.12,.24,3,.24,new THREE.MeshStandardMaterial({color:0x6b4a32,roughness:.95}));}
+for(const [x,z,h,c] of [[-34,-18,52,0xc9b8a4],[30,-26,58,0xb98a6e],[38,18,46,0xd8d2c6],[-38,26,42,0xe2d8c8],[16,-44,64,0xcbb59a],[-24,-42,48,0xb5a58e]]){
+ ebox(x,GROUND,z,13,h,11,new THREE.MeshStandardMaterial({color:c,roughness:.9}));
+ for(let f=0;f<h/3;f++)for(let k=0;k<4;k++) ebox(x+1.2+k*3,GROUND+1.2+f*3,z-.06,1.7,1.3,.08,winM);}
+const groundPlane=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.MeshStandardMaterial({color:0x9aa578,roughness:1}));
+groundPlane.rotation.x=-Math.PI/2;groundPlane.position.set(5,GROUND-.12,4);groundPlane.receiveShadow=true;ext.add(groundPlane);
+
+// ---------- tour guiado: fachada -> janela -> cômodos -> vista ----------
 const roomEl=document.getElementById('room');
 const stops=[
- {name:'Sala de estar / jantar',pos:[4.9,1.62,7.15],look:[1.4,1.25,5.2]},
- {name:'Varanda com rede de proteção',pos:[2.15,1.6,6.15],look:[-4,1.35,6.0]},
- {name:'Cozinha · modulados e granito escuro',pos:[4.75,1.62,3.35],look:[2.2,1.05,1.45]},
- {name:'Área de serviço',pos:[2.35,1.6,2.15],look:[.35,1.05,1.15]},
- {name:'Corredor · portas em madeira mel',pos:[5.78,1.62,.65],look:[5.85,1.35,6.4]},
- {name:'Quarto 1 · persiana branca',pos:[6.65,1.6,5.75],look:[7.6,1.2,7.6]},
- {name:'Suíte · cortina e painel ripado',pos:[9.0,1.6,5.55],look:[10.3,1.25,7.2]},
- {name:'Banheiro · box de vidro e granito bege',pos:[9.65,1.6,4.75],look:[10.35,.95,3.85]},
- {name:'Quarto 2',pos:[6.65,1.6,4.15],look:[8.6,1.15,4.25]},
- {name:'Quarto 3',pos:[6.65,1.6,1.55],look:[8.2,1.15,.45]},
- {name:'Sala · painel espelhado',pos:[2.15,1.62,5.0],look:[5.25,1.3,6.0]},
+ {name:'Fachada · Tv. Humaitá, 967 — Pedreira',pos:[-34,GROUND+16,30],look:[2,GROUND+24,4],dur:5200},
+ {name:'O prédio · sacadas e lazer no térreo',pos:[-30,GROUND+30,20],look:[0,-6,5],dur:5200},
+ {name:'Subindo pela fachada',pos:[-17,-13,13],look:[-.5,1.2,6],dur:5200},
+ {name:'Entrando pela varanda',pos:[-6.5,1.75,8.6],look:[1.8,1.3,5.6],dur:4600},
+ {name:'Varanda com rede de proteção',pos:[.75,1.62,6.15],look:[4.6,1.3,5.6],dur:4200},
+ {name:'Sala de estar / jantar',pos:[2.15,1.62,6.6],look:[5.2,1.3,5.4],dur:4400},
+ {name:'Painel espelhado da sala',pos:[3.4,1.62,4.55],look:[5.25,1.35,6.1],dur:3800},
+ {name:'Cozinha · modulados e granito escuro',pos:[4.75,1.62,3.35],look:[2.2,1.05,1.45],dur:4400},
+ {name:'Área de serviço',pos:[2.35,1.6,2.15],look:[.35,1.05,1.15],dur:3800},
+ {name:'Corredor · portas em madeira mel',pos:[5.78,1.62,.65],look:[5.85,1.35,6.4],dur:4400},
+ {name:'Quarto 1 · persiana branca',pos:[6.65,1.6,5.75],look:[7.6,1.2,7.6],dur:4000},
+ {name:'Suíte · cortina e painel ripado',pos:[9.0,1.6,5.55],look:[10.3,1.25,7.2],dur:4200},
+ {name:'Banheiro · box de vidro e granito bege',pos:[9.65,1.6,4.75],look:[10.35,.95,3.85],dur:4000},
+ {name:'Quarto 2',pos:[6.65,1.6,4.15],look:[8.6,1.15,4.25],dur:3800},
+ {name:'Quarto 3',pos:[6.65,1.6,1.55],look:[8.2,1.15,.45],dur:3800},
+ {name:'De volta à varanda',pos:[3.6,1.62,5.4],look:[-4,1.3,6.1],dur:4600},
+ {name:'A vista do empreendimento',pos:[.55,1.7,6.2],look:[-40,-9,16],dur:5600},
+ {name:'Pedreira · telhados, árvores e horizonte',pos:[-9,4.5,12],look:[-46,-14,26],dur:5600},
+ {name:'Residencial Vitória · agende sua visita',pos:[-30,9,27],look:[2,-12,4],dur:6000},
 ];
 let mode='tour',seg=0,t0=performance.now(),playing=false;
-const SEG=3400;
+let SEG=stops[0].dur;
 function setCam(pos,look){camera.position.set(...pos);controls.target.set(...look);camera.lookAt(...look);}
 setCam(stops[0].pos,stops[0].look); controls.enabled=false;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -204,7 +271,7 @@ function tick(now){
  requestAnimationFrame(tick);
  if(playing&&mode==='tour'){
   let t=(now-t0)/SEG;
-  if(t>=1){seg=(seg+1)%stops.length;t0=now;t=0;roomEl.textContent=stops[seg].name;}
+  if(t>=1){if(seg>=stops.length-1){playing=false;playBtn.textContent='▶ Ver o tour de novo';}else{seg++;SEG=stops[seg].dur;t0=now;t=0;roomEl.textContent=stops[seg].name;}}
   const a=stops[seg],b=stops[(seg+1)%stops.length],e=ease(Math.min(1,t));
   const pos=a.pos.map((v,i)=>v+(b.pos[i]-v)*e),look=a.look.map((v,i)=>v+(b.look[i]-v)*e);
   setCam(pos,look);
@@ -214,13 +281,12 @@ function tick(now){
 requestAnimationFrame(tick);
 const playBtn=document.getElementById('play');
 playBtn.onclick=()=>{mode='tour';ceiling.visible=true;controls.enabled=false;playing=!playing;t0=performance.now();
- playBtn.textContent=playing?'⏸ Pausar o tour':'▶ Fazer o tour do vídeo';};
-document.getElementById('doll').onclick=()=>{playing=false;playBtn.textContent='▶ Fazer o tour do vídeo';mode='doll';ceiling.visible=false;controls.enabled=true;
+ if(seg>=stops.length-1&&playing){seg=0;SEG=stops[0].dur;roomEl.textContent=stops[0].name;} playBtn.textContent=playing?'⏸ Pausar o tour':'▶ Continuar o tour';};
  camera.position.set(-3.5,12.5,14.5);controls.target.set(5.5,0,3.9);roomEl.textContent='Vista de cima · planta estimada 86 m²';};
-document.getElementById('free').onclick=()=>{playing=false;playBtn.textContent='▶ Fazer o tour do vídeo';mode='free';ceiling.visible=true;controls.enabled=true;
  camera.position.set(4.9,1.62,7.15);controls.target.set(2.2,1.25,5.2);roomEl.textContent='Explorar livre';};
-// drag to look around during tour pause / free look
-let drag=null;
+document.getElementById('restart').onclick=()=>{seg=0;SEG=stops[0].dur;t0=performance.now();roomEl.textContent=stops[0].name;setCam(stops[0].pos,stops[0].look);playing=true;playBtn.textContent='⏸ Pausar o tour';};
+// sem liberdade: cliente só assiste ao percurso guiado
+let drag=null; controls.enabled=false;
 renderer.domElement.addEventListener('pointerdown',e=>{if(mode==='tour'&&!playing)drag={x:e.clientX,y:e.clientY};});
 addEventListener('pointerup',()=>drag=null);
 addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)*.004,dy=(e.clientY-drag.y)*.003;drag={x:e.clientX,y:e.clientY};
